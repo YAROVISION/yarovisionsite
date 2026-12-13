@@ -1,0 +1,3418 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>YAROVISION | Студія вертикального відеопродакшну 9:16</title>
+		<meta
+			name="description"
+			content="YAROVISION: повний цикл виробництва Reels, TikTok та YouTube Shorts під ключ. Сценарії з сильним хуком, 3D/моушн-графіка, зйомка, саунд-дизайн і монтаж 9:16."
+		/>
+		<meta name="theme-color" content="#2B3034" />
+		<meta property="og:title" content="YAROVISION | Студія виробництва Reels, TikTok та Shorts" />
+		<meta
+			property="og:description"
+			content="Створюємо вертикальні відео 9:16, які зупиняють скрол і перетворюють перегляди на заявки."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content="assets/images/discord_img.png" />
+
+		<link rel="shortcut icon" href="assets/images/favicon.ico" type="image/x-icon" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<style>
+			:root {
+				--font-display: "Oswald", "Arial Narrow", sans-serif;
+				--font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+				--transition-fast: 160ms ease;
+				--transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+				--radius-xs: 2px;
+				--radius-sm: 4px;
+				--radius-md: 8px;
+				--radius-lg: 14px;
+			}
+
+			/* Dark Theme (Default) */
+			.dark {
+				color-scheme: dark;
+				--bg-canvas: #2B3034;
+				--bg-surface: #353B40;
+				--bg-surface-alt: #627C8C;
+				--bg-footer: #2B3034;
+				--bg-elevated: rgba(43, 48, 52, 0.92);
+				--border-subtle: rgba(185, 199, 210, 0.22);
+				--border-strong: #B9C7D2;
+				--text-primary: #F2F5F8;
+				--text-secondary: #B9C7D2;
+				--text-muted: #989398;
+				--accent: #E93C35;
+				--accent-hover: #627C8C;
+				--teal-deep: #627C8C;
+				--teal-ice: #B9C7D2;
+				--ice-light: #B9C7D2;
+				--on-accent: #FFFFFF;
+				--shadow-card: 0 22px 48px rgba(19, 22, 24, 0.52);
+			}
+
+			/* Light Theme (Optional Toggle) */
+			.light {
+				color-scheme: light;
+				--bg-canvas: #B9C7D2;
+				--bg-surface: #CDD8E1;
+				--bg-surface-alt: #A8B8C5;
+				--bg-footer: #2B3034;
+				--bg-elevated: rgba(185, 199, 210, 0.94);
+				--border-subtle: rgba(43, 48, 52, 0.22);
+				--border-strong: #627C8C;
+				--text-primary: #2B3034;
+				--text-secondary: #3E4D57;
+				--text-muted: #5A636A;
+				--accent: #E93C35;
+				--accent-hover: #627C8C;
+				--teal-deep: #627C8C;
+				--teal-ice: #627C8C;
+				--ice-light: #B9C7D2;
+				--on-accent: #FFFFFF;
+				--shadow-card: 0 18px 40px rgba(43, 48, 52, 0.16);
+			}
+
+			.dark .theme-icon-sun { display: block; }
+			.dark .theme-icon-moon { display: none; }
+			.light .theme-icon-sun { display: none; }
+			.light .theme-icon-moon { display: block; }
+
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			html {
+				scroll-behavior: smooth;
+				font-size: 16px;
+				-webkit-text-size-adjust: 100%;
+			}
+
+			body {
+				background-color: var(--bg-canvas);
+				color: var(--text-primary);
+				font-family: var(--font-body);
+				font-weight: 400;
+				line-height: 1.58;
+				overflow-x: hidden;
+				transition: background-color 220ms ease, color 220ms ease;
+			}
+
+			[hidden] {
+				display: none !important;
+			}
+
+			img {
+				max-width: 100%;
+				height: auto;
+				display: block;
+			}
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			button,
+			input,
+			select,
+			textarea {
+				font: inherit;
+				color: inherit;
+			}
+
+			button {
+				background: transparent;
+				border: 0;
+				cursor: pointer;
+			}
+
+			:focus-visible {
+				outline: 2px solid var(--teal-ice);
+				outline-offset: 3px;
+			}
+
+			.container {
+				width: 100%;
+				max-width: 1240px;
+				margin-inline: auto;
+				padding-inline: clamp(18px, 4vw, 36px);
+			}
+
+			/* Section Shared Header Typography */
+			.section-head {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 12px;
+				margin-bottom: clamp(30px, 4vw, 48px);
+				max-width: 760px;
+			}
+
+			.section-eyebrow {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				font-family: var(--font-display);
+				font-size: 13px;
+				font-weight: 600;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: var(--teal-ice);
+				padding: 5px 12px;
+				background-color: rgba(98, 124, 140, 0.28);
+				border: 1px solid rgba(185, 199, 210, 0.36);
+				border-radius: var(--radius-xs);
+			}
+
+			.light .section-eyebrow {
+				color: #2B3034;
+				background-color: rgba(98, 124, 140, 0.12);
+				border-color: rgba(98, 124, 140, 0.35);
+			}
+
+			.section-title {
+				font-family: var(--font-display);
+				font-size: clamp(32px, 4.2vw, 54px);
+				font-weight: 700;
+				line-height: 1.04;
+				letter-spacing: 0.02em;
+				text-transform: uppercase;
+				color: var(--text-primary);
+			}
+
+			.section-subtitle {
+				font-size: clamp(15px, 1.35vw, 17.5px);
+				line-height: 1.6;
+				color: var(--text-secondary);
+				max-width: 60ch;
+			}
+
+			/* Buttons */
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+				font-family: var(--font-display);
+				font-size: 14.5px;
+				font-weight: 600;
+				letter-spacing: 0.10em;
+				text-transform: uppercase;
+				padding: 15px 28px;
+				border-radius: var(--radius-xs);
+				border: 1px solid transparent;
+				transition:
+					background-color var(--transition-fast),
+					border-color var(--transition-fast),
+					color var(--transition-fast),
+					transform var(--transition-fast);
+				white-space: nowrap;
+			}
+
+			.btn:active {
+				transform: scale(0.98);
+			}
+
+			.btn--primary {
+				background-color: var(--accent);
+				color: var(--on-accent);
+				border-color: rgba(255, 255, 255, 0.14);
+			}
+
+			.btn--primary:hover,
+			.btn--primary:focus-visible {
+				background-color: var(--accent-hover);
+				border-color: var(--teal-ice);
+			}
+
+			.btn--outline {
+				background-color: rgba(43, 48, 52, 0.42);
+				color: #FFFFFF;
+				border-color: rgba(185, 199, 210, 0.62);
+			}
+
+			.light .btn--outline {
+				background-color: rgba(98, 124, 140, 0.10);
+				color: #2B3034;
+				border-color: #627C8C;
+			}
+
+			.btn--outline:hover,
+			.btn--outline:focus-visible {
+				background-color: var(--teal-deep);
+				border-color: var(--teal-ice);
+				color: #FFFFFF;
+			}
+
+			/* Header */
+			.header {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				z-index: 60;
+				background-color: rgba(43, 48, 52, 0.48);
+				border-bottom: 1px solid rgba(185, 199, 210, 0.14);
+				backdrop-filter: blur(10px);
+				-webkit-backdrop-filter: blur(10px);
+				transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+			}
+
+			.light .header:not(.header--scrolled) {
+				background-color: rgba(43, 48, 52, 0.72);
+			}
+
+			.header.header--scrolled {
+				background-color: var(--bg-elevated);
+				border-bottom-color: var(--border-subtle);
+				box-shadow: 0 10px 28px rgba(19, 22, 24, 0.24);
+			}
+
+			.header__row {
+				height: 76px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 18px;
+			}
+
+			.brand {
+				display: inline-flex;
+				align-items: center;
+				gap: 11px;
+				flex-shrink: 0;
+			}
+
+			.brand__mark {
+				position: relative;
+				width: 24px;
+				height: 36px;
+				border: 2px solid var(--teal-ice);
+				border-radius: 5px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				background: rgba(43, 48, 52, 0.75);
+			}
+
+			.brand__rec {
+				width: 7px;
+				height: 7px;
+				border-radius: 50%;
+				background-color: var(--accent);
+				box-shadow: 0 0 10px rgba(233, 60, 53, 0.9);
+			}
+
+			.brand__name {
+				font-family: var(--font-display);
+				font-size: 22px;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: #FFFFFF;
+			}
+
+			.light .header--scrolled .brand__name {
+				color: #2B3034;
+			}
+
+			.light .header--scrolled .brand__mark {
+				background: #2B3034;
+			}
+
+			.header-nav {
+				display: flex;
+				align-items: center;
+				gap: clamp(14px, 2vw, 28px);
+			}
+
+			.header-nav__link {
+				font-family: var(--font-display);
+				font-size: 14px;
+				font-weight: 500;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: rgba(185, 199, 210, 0.88);
+				padding: 6px 0;
+				position: relative;
+				transition: color var(--transition-fast);
+			}
+
+			.light .header--scrolled .header-nav__link {
+				color: #627C8C;
+			}
+
+			.header-nav__link::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				height: 2px;
+				background: linear-gradient(90deg, var(--accent), var(--teal-ice));
+				transform: scaleX(0);
+				transform-origin: left center;
+				transition: transform var(--transition-fast);
+			}
+
+			.header-nav__link:hover,
+			.header-nav__link:focus-visible {
+				color: #FFFFFF;
+			}
+
+			.light .header--scrolled .header-nav__link:hover,
+			.light .header--scrolled .header-nav__link:focus-visible {
+				color: #2B3034;
+			}
+
+			.header-nav__link:hover::after,
+			.header-nav__link:focus-visible::after {
+				transform: scaleX(1);
+			}
+
+			.header__actions {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				flex-shrink: 0;
+			}
+
+			.header__cta {
+				padding: 10px 18px;
+				font-size: 13px;
+			}
+
+			.theme-toggle {
+				width: 40px;
+				height: 40px;
+				border-radius: var(--radius-xs);
+				border: 1px solid rgba(185, 199, 210, 0.36);
+				background-color: rgba(43, 48, 52, 0.56);
+				color: #B9C7D2;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+			}
+
+			.light .header--scrolled .theme-toggle {
+				background-color: var(--bg-surface);
+				color: #2B3034;
+				border-color: var(--border-subtle);
+			}
+
+			.theme-toggle:hover {
+				border-color: var(--teal-ice);
+				background-color: var(--teal-deep);
+				color: #FFFFFF;
+			}
+
+			.burger-btn {
+				display: none;
+				width: 40px;
+				height: 40px;
+				border-radius: var(--radius-xs);
+				border: 1px solid rgba(185, 199, 210, 0.36);
+				background-color: rgba(43, 48, 52, 0.56);
+				align-items: center;
+				justify-content: center;
+				flex-direction: column;
+				gap: 5px;
+			}
+
+			.light .header--scrolled .burger-btn {
+				background-color: var(--bg-surface);
+				border-color: var(--border-subtle);
+			}
+
+			.burger-btn span {
+				display: block;
+				width: 18px;
+				height: 2px;
+				background-color: #FFFFFF;
+				transition: transform var(--transition-fast), opacity var(--transition-fast);
+			}
+
+			.light .header--scrolled .burger-btn span {
+				background-color: #2B3034;
+			}
+
+			@media (max-width: 960px) {
+				.header-nav,
+				.header__cta {
+					display: none;
+				}
+
+				.burger-btn {
+					display: inline-flex;
+				}
+			}
+
+			/* Mobile Drawer */
+			.mobile-drawer {
+				position: fixed;
+				inset: 0;
+				z-index: 80;
+				background-color: rgba(43, 48, 52, 0.72);
+				backdrop-filter: blur(8px);
+				opacity: 0;
+				pointer-events: none;
+				transition: opacity 220ms ease;
+			}
+
+			.mobile-drawer.is-open {
+				opacity: 1;
+				pointer-events: auto;
+			}
+
+			.mobile-drawer__panel {
+				position: absolute;
+				top: 0;
+				right: 0;
+				width: min(320px, 86vw);
+				height: 100%;
+				background-color: var(--bg-surface);
+				border-left: 1px solid var(--border-subtle);
+				padding: 24px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				transform: translateX(100%);
+				transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+			}
+
+			.mobile-drawer.is-open .mobile-drawer__panel {
+				transform: translateX(0);
+			}
+
+			.mobile-drawer__top {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding-bottom: 18px;
+				border-bottom: 1px solid var(--border-subtle);
+			}
+
+			.mobile-drawer__close {
+				width: 38px;
+				height: 38px;
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-xs);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				color: var(--text-primary);
+			}
+
+			.mobile-drawer__links {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				margin-top: 22px;
+			}
+
+			.mobile-drawer__link {
+				font-family: var(--font-display);
+				font-size: 20px;
+				font-weight: 600;
+				letter-spacing: 0.05em;
+				text-transform: uppercase;
+				padding: 10px 4px;
+				color: var(--text-primary);
+				border-bottom: 1px solid var(--border-subtle);
+			}
+
+			.mobile-drawer__link:hover {
+				color: var(--accent);
+			}
+
+			/* Section 1: Hero */
+			.hero {
+				position: relative;
+				isolation: isolate;
+				background-color: #2B3034;
+				color: #B9C7D2;
+				padding-top: clamp(104px, 11vw, 136px);
+				padding-bottom: clamp(64px, 7vw, 96px);
+				overflow: hidden;
+				border-bottom: 1px solid rgba(185, 199, 210, 0.22);
+			}
+
+			.hero__canvas {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				z-index: 0;
+				pointer-events: none;
+			}
+
+			.hero__scrim {
+				position: absolute;
+				inset: 0;
+				z-index: 1;
+				pointer-events: none;
+				background:
+					radial-gradient(circle at 82% 24%, rgba(98, 124, 140, 0.42), transparent 52%),
+					radial-gradient(circle at 18% 82%, rgba(233, 60, 53, 0.28), transparent 50%),
+					linear-gradient(90deg, rgba(43, 48, 52, 0.90) 0%, rgba(43, 48, 52, 0.64) 56%, rgba(43, 48, 52, 0.46) 100%);
+			}
+
+			.hero__grid {
+				position: relative;
+				z-index: 2;
+				display: grid;
+				grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+				align-items: center;
+				gap: clamp(32px, 5vw, 64px);
+			}
+
+			@media (max-width: 960px) {
+				.hero__grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.hero__badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				font-family: var(--font-display);
+				font-size: 13px;
+				font-weight: 600;
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+				color: #B9C7D2;
+				padding: 6px 14px;
+				background-color: rgba(98, 124, 140, 0.34);
+				border: 1px solid rgba(185, 199, 210, 0.42);
+				border-radius: var(--radius-xs);
+				margin-bottom: 18px;
+			}
+
+			.hero__badge-dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background-color: #E93C35;
+				box-shadow: 0 0 12px #E93C35;
+			}
+
+			.hero__title {
+				font-family: var(--font-display);
+				font-size: clamp(54px, 7.2vw, 98px);
+				font-weight: 700;
+				line-height: 0.94;
+				letter-spacing: 0.03em;
+				text-transform: uppercase;
+				color: #FFFFFF;
+				margin-bottom: 12px;
+			}
+
+			.hero__kicker {
+				font-family: var(--font-display);
+				font-size: clamp(20px, 2.2vw, 30px);
+				font-weight: 500;
+				line-height: 1.2;
+				text-transform: uppercase;
+				color: #B9C7D2;
+				margin-bottom: 18px;
+			}
+
+			.hero__lead {
+				font-size: clamp(16px, 1.4vw, 18.5px);
+				line-height: 1.62;
+				color: rgba(185, 199, 210, 0.90);
+				max-width: 52ch;
+				margin-bottom: 28px;
+			}
+
+			.hero__cta-row {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 14px;
+				margin-bottom: 34px;
+			}
+
+			.hero .btn--outline {
+				background-color: rgba(43, 48, 52, 0.52);
+				color: #FFFFFF;
+				border-color: rgba(185, 199, 210, 0.56);
+			}
+
+			.hero__stats {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 16px;
+				padding-top: 24px;
+				border-top: 1px solid rgba(185, 199, 210, 0.24);
+			}
+
+			@media (max-width: 560px) {
+				.hero__stats {
+					grid-template-columns: 1fr;
+					gap: 12px;
+				}
+			}
+
+			.hero-stat__val {
+				display: block;
+				font-family: var(--font-display);
+				font-size: clamp(24px, 2.5vw, 32px);
+				font-weight: 700;
+				line-height: 1.05;
+				color: #FFFFFF;
+				margin-bottom: 4px;
+			}
+
+			.hero-stat__val span {
+				color: #B9C7D2;
+			}
+
+			.hero-stat__label {
+				font-size: 13px;
+				line-height: 1.4;
+				color: rgba(185, 199, 210, 0.74);
+			}
+
+			/* Hero Vertical 9:16 Showcase Frames */
+			.hero__frames {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 14px;
+				align-items: center;
+			}
+
+			.hero-reel {
+				position: relative;
+				aspect-ratio: 9 / 16;
+				border-radius: var(--radius-lg);
+				overflow: hidden;
+				background-color: #353B40;
+				border: 1px solid rgba(185, 199, 210, 0.34);
+				box-shadow: 0 24px 50px rgba(0, 0, 0, 0.48);
+				text-align: left;
+				transition: transform var(--transition-base), border-color var(--transition-fast);
+			}
+
+			.hero-reel:nth-child(2) {
+				transform: translateY(-20px);
+				border-color: rgba(233, 60, 53, 0.72);
+			}
+
+			.hero-reel:nth-child(3) {
+				transform: translateY(14px);
+			}
+
+			.hero-reel:hover {
+				transform: translateY(-8px);
+				border-color: #B9C7D2;
+			}
+
+			.hero-reel:nth-child(2):hover {
+				transform: translateY(-28px);
+			}
+
+			@media (max-width: 960px) {
+				.hero-reel:nth-child(2),
+				.hero-reel:nth-child(3) {
+					transform: none;
+				}
+
+				.hero-reel:hover,
+				.hero-reel:nth-child(2):hover {
+					transform: translateY(-4px);
+				}
+			}
+
+			.hero-reel img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				filter: blur(1.5px) brightness(0.84) saturate(1.08);
+				transition: transform 420ms ease, filter 280ms ease;
+			}
+
+			.hero-reel:hover img {
+				transform: scale(1.05);
+				filter: blur(0px) brightness(0.95) saturate(1.12);
+			}
+
+			.hero-reel__overlay {
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(180deg, rgba(43, 48, 52, 0.20) 0%, rgba(43, 48, 52, 0.10) 45%, rgba(43, 48, 52, 0.90) 100%);
+				padding: 12px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+			}
+
+			.hero-reel__top {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				font-family: var(--font-display);
+				font-size: 11px;
+				letter-spacing: 0.12em;
+				color: #B9C7D2;
+			}
+
+			.hero-reel__tag {
+				padding: 3px 7px;
+				background: rgba(43, 48, 52, 0.72);
+				border: 1px solid rgba(185, 199, 210, 0.40);
+				border-radius: 2px;
+			}
+
+			.hero-reel__play {
+				width: 40px;
+				height: 40px;
+				border-radius: 50%;
+				background: rgba(233, 60, 53, 0.90);
+				border: 1px solid rgba(255, 255, 255, 0.35);
+				color: #FFFFFF;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				align-self: center;
+				transition: transform var(--transition-fast), background-color var(--transition-fast);
+			}
+
+			.hero-reel:hover .hero-reel__play {
+				transform: scale(1.1);
+				background-color: var(--teal-deep);
+			}
+
+			.hero-reel__play svg {
+				width: 15px;
+				height: 15px;
+				margin-left: 2px;
+			}
+
+			.hero-reel__meta-title {
+				display: block;
+				font-family: var(--font-display);
+				font-size: 15px;
+				font-weight: 600;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: #FFFFFF;
+			}
+
+			.hero-reel__meta-stat {
+				display: block;
+				font-size: 11.5px;
+				color: #B9C7D2;
+				margin-top: 2px;
+			}
+
+			/* Section 2: Video Creation Stages (Key Requested Section) */
+			.stages {
+				padding: clamp(64px, 8vw, 108px) 0;
+				background-color: var(--bg-canvas);
+				position: relative;
+			}
+
+			.stages__top {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 20px;
+				margin-bottom: clamp(32px, 4vw, 48px);
+			}
+
+			.stages__top .section-head {
+				margin-bottom: 0;
+			}
+
+			.stages__pipeline-pill {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				padding: 10px 16px;
+				background-color: var(--bg-surface);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-xs);
+				font-family: var(--font-display);
+				font-size: 13.5px;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--text-secondary);
+			}
+
+			.stages__pipeline-pill strong {
+				color: var(--accent);
+				font-weight: 700;
+			}
+
+			.light .stages__pipeline-pill strong {
+				color: #E93C35;
+			}
+
+			.stages__grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 20px;
+			}
+
+			@media (max-width: 991px) {
+				.stages__grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+			}
+
+			@media (max-width: 640px) {
+				.stages__grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.stage-card {
+				position: relative;
+				background-color: var(--bg-surface);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-sm);
+				padding: 26px 24px 24px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 18px;
+				overflow: hidden;
+				cursor: pointer;
+				transition:
+					border-color 280ms ease,
+					transform 280ms ease,
+					background-color 280ms ease,
+					box-shadow 280ms ease;
+			}
+
+			.stage-card::before {
+				content: "";
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				height: 3px;
+				background: linear-gradient(90deg, var(--accent), var(--teal-ice));
+				transform: scaleX(0);
+				transform-origin: left center;
+				transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+			}
+
+			.stage-card:hover,
+			.stage-card.is-active {
+				border-color: var(--teal-ice);
+				transform: translateY(-4px);
+				box-shadow: var(--shadow-card);
+			}
+
+			.stage-card.is-active {
+				background: linear-gradient(160deg, rgba(98, 124, 140, 0.42) 0%, var(--bg-surface) 75%);
+			}
+
+			.light .stage-card.is-active {
+				background: linear-gradient(160deg, rgba(185, 199, 210, 0.28) 0%, #FFFFFF 85%);
+			}
+
+			.stage-card:hover::before,
+			.stage-card.is-active::before {
+				transform: scaleX(1);
+			}
+
+			.stage-card__head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+			}
+
+			.stage-card__num {
+				font-family: var(--font-display);
+				font-size: 42px;
+				font-weight: 700;
+				line-height: 1;
+				color: rgba(185, 199, 210, 0.44);
+				transition: color 280ms ease;
+			}
+
+			.light .stage-card__num {
+				color: rgba(98, 124, 140, 0.38);
+			}
+
+			.stage-card.is-active .stage-card__num {
+				background: linear-gradient(90deg, #E93C35 0%, #B9C7D2 100%);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			.stage-card__time {
+				font-family: var(--font-display);
+				font-size: 12px;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--teal-ice);
+				padding: 4px 10px;
+				border: 1px solid var(--border-subtle);
+				background-color: rgba(43, 48, 52, 0.35);
+				border-radius: var(--radius-xs);
+			}
+
+			.light .stage-card__time {
+				color: #2B3034;
+				background-color: rgba(185, 199, 210, 0.85);
+			}
+
+			.stage-card__title {
+				font-family: var(--font-display);
+				font-size: 22px;
+				font-weight: 600;
+				line-height: 1.18;
+				text-transform: uppercase;
+				letter-spacing: 0.02em;
+				color: var(--text-primary);
+				margin-bottom: 10px;
+			}
+
+			.stage-card__desc {
+				font-size: 14.5px;
+				line-height: 1.6;
+				color: var(--text-secondary);
+			}
+
+			.stage-card__artifact {
+				padding: 12px 14px;
+				background-color: rgba(43, 48, 52, 0.46);
+				border-left: 3px solid var(--accent);
+				border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+			}
+
+			.light .stage-card__artifact {
+				background-color: rgba(98, 124, 140, 0.10);
+			}
+
+			.stage-card__artifact-label {
+				display: block;
+				font-family: var(--font-display);
+				font-size: 11px;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--teal-ice);
+				margin-bottom: 3px;
+			}
+
+			.light .stage-card__artifact-label {
+				color: #E93C35;
+			}
+
+			.stage-card__artifact-val {
+				font-size: 13.5px;
+				line-height: 1.45;
+				color: var(--text-primary);
+			}
+
+			.stages__banner {
+				margin-top: 26px;
+				padding: 20px 26px;
+				background: linear-gradient(90deg, var(--teal-deep) 0%, rgba(233, 60, 53, 0.90) 100%);
+				border: 1px solid rgba(185, 199, 210, 0.35);
+				border-radius: var(--radius-sm);
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+				color: #FFFFFF;
+			}
+
+			.stages__banner-text {
+				font-size: 15.5px;
+				line-height: 1.5;
+				color: #B9C7D2;
+			}
+
+			.stages__banner-text strong {
+				color: #FFFFFF;
+			}
+
+			/* Section 3: Reels Formats */
+			.formats {
+				padding: clamp(60px, 7.5vw, 96px) 0;
+				background-color: var(--bg-surface);
+				border-top: 1px solid var(--border-subtle);
+				border-bottom: 1px solid var(--border-subtle);
+			}
+
+			.formats__grid {
+				display: grid;
+				grid-template-columns: repeat(6, minmax(0, 1fr));
+				gap: 18px;
+			}
+
+			.format-card {
+				grid-column: span 2;
+				background-color: var(--bg-canvas);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-sm);
+				padding: 26px 24px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 14px;
+				transition: border-color var(--transition-fast), transform var(--transition-base);
+			}
+
+			.format-card:nth-child(4),
+			.format-card:nth-child(5) {
+				grid-column: span 3;
+			}
+
+			@media (max-width: 991px) {
+				.format-card,
+				.format-card:nth-child(4),
+				.format-card:nth-child(5) {
+					grid-column: span 3;
+				}
+
+				.format-card:nth-child(5) {
+					grid-column: span 6;
+				}
+			}
+
+			@media (max-width: 640px) {
+				.format-card,
+				.format-card:nth-child(4),
+				.format-card:nth-child(5) {
+					grid-column: span 6;
+				}
+			}
+
+			.format-card:hover {
+				border-color: var(--teal-ice);
+				transform: translateY(-3px);
+			}
+
+			.format-card__icon {
+				width: 44px;
+				height: 44px;
+				border-radius: var(--radius-xs);
+				background-color: rgba(233, 60, 53, 0.16);
+				border: 1px solid rgba(233, 60, 53, 0.50);
+				color: var(--teal-ice);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.light .format-card__icon {
+				color: #E93C35;
+			}
+
+			.format-card__icon svg {
+				width: 22px;
+				height: 22px;
+			}
+
+			.format-card__title {
+				font-family: var(--font-display);
+				font-size: 21px;
+				font-weight: 600;
+				text-transform: uppercase;
+				letter-spacing: 0.02em;
+				color: var(--text-primary);
+			}
+
+			.format-card__desc {
+				font-size: 14.5px;
+				line-height: 1.58;
+				color: var(--text-secondary);
+			}
+
+			.format-card__tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				padding-top: 8px;
+			}
+
+			.format-tag {
+				font-family: var(--font-display);
+				font-size: 11.5px;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				padding: 4px 9px;
+				border-radius: var(--radius-xs);
+				background-color: rgba(98, 124, 140, 0.28);
+				color: var(--text-muted);
+				border: 1px solid var(--border-subtle);
+			}
+
+			/* Section 4: Interactive 9:16 Portfolio Cases */
+			.cases {
+				padding: clamp(64px, 8vw, 108px) 0;
+				background-color: #2B3034;
+				color: #B9C7D2;
+			}
+
+			.cases .section-title {
+				color: #FFFFFF;
+			}
+
+			.cases .section-subtitle {
+				color: #B9C7D2;
+			}
+
+			.cases .section-eyebrow {
+				color: #B9C7D2;
+				background-color: rgba(98, 124, 140, 0.36);
+				border-color: rgba(185, 199, 210, 0.42);
+			}
+
+			.cases__header {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 20px;
+				margin-bottom: clamp(28px, 3.5vw, 42px);
+			}
+
+			.cases__header .section-head {
+				margin-bottom: 0;
+			}
+
+			.cases__filters {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+
+			.filter-btn {
+				font-family: var(--font-display);
+				font-size: 13px;
+				font-weight: 500;
+				letter-spacing: 0.10em;
+				text-transform: uppercase;
+				padding: 9px 16px;
+				border: 1px solid rgba(185, 199, 210, 0.34);
+				background-color: rgba(98, 124, 140, 0.24);
+				color: #B9C7D2;
+				border-radius: var(--radius-xs);
+				transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+			}
+
+			.filter-btn:hover {
+				border-color: #B9C7D2;
+				color: #FFFFFF;
+			}
+
+			.filter-btn.is-active {
+				background-color: #E93C35;
+				border-color: #B9C7D2;
+				color: #FFFFFF;
+			}
+
+			.cases__grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 22px;
+			}
+
+			@media (max-width: 960px) {
+				.cases__grid {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+			}
+
+			@media (max-width: 580px) {
+				.cases__grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.case-card {
+				position: relative;
+				aspect-ratio: 9 / 14;
+				border-radius: var(--radius-md);
+				overflow: hidden;
+				background-color: #353B40;
+				border: 1px solid rgba(185, 199, 210, 0.28);
+				cursor: pointer;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				transition: transform var(--transition-base), border-color var(--transition-fast);
+			}
+
+			.case-card.is-hidden {
+				display: none;
+			}
+
+			.case-card:hover {
+				transform: translateY(-4px);
+				border-color: #B9C7D2;
+			}
+
+			.case-card__media {
+				position: absolute;
+				inset: -2%;
+				width: 104%;
+				height: 104%;
+			}
+
+			.case-card__media img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				filter: blur(2.5px) brightness(0.76) saturate(1.08);
+				transition: transform 420ms ease, filter 280ms ease;
+			}
+
+			.case-card:hover .case-card__media img {
+				transform: scale(1.04);
+				filter: blur(0px) brightness(0.86) saturate(1.12);
+			}
+
+			.case-card__scrim {
+				position: absolute;
+				inset: 0;
+				background:
+					linear-gradient(180deg, rgba(43, 48, 52, 0.72) 0%, rgba(43, 48, 52, 0.16) 40%, rgba(43, 48, 52, 0.94) 100%);
+				pointer-events: none;
+			}
+
+			.case-card__top,
+			.case-card__bottom {
+				position: relative;
+				z-index: 2;
+				padding: 18px;
+			}
+
+			.case-card__top {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 10px;
+			}
+
+			.case-card__cat {
+				font-family: var(--font-display);
+				font-size: 11.5px;
+				font-weight: 600;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: #B9C7D2;
+				padding: 4px 10px;
+				background: rgba(43, 48, 52, 0.72);
+				border: 1px solid rgba(185, 199, 210, 0.40);
+				border-radius: var(--radius-xs);
+			}
+
+			.case-card__play {
+				position: relative;
+				z-index: 2;
+				align-self: center;
+				width: 62px;
+				height: 62px;
+				border-radius: 50%;
+				background-color: rgba(233, 60, 53, 0.90);
+				border: 1px solid rgba(255, 255, 255, 0.42);
+				color: #FFFFFF;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+				transition: transform var(--transition-fast), background-color var(--transition-fast);
+			}
+
+			.case-card:hover .case-card__play {
+				transform: scale(1.1);
+				background-color: #627C8C;
+			}
+
+			.case-card__play svg {
+				width: 22px;
+				height: 22px;
+				margin-left: 3px;
+			}
+
+			.case-card__title {
+				font-family: var(--font-display);
+				font-size: 26px;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.03em;
+				color: #FFFFFF;
+				margin-bottom: 6px;
+			}
+
+			.case-card__desc {
+				font-size: 14px;
+				line-height: 1.5;
+				color: rgba(185, 199, 210, 0.88);
+				margin-bottom: 14px;
+			}
+
+			.case-card__metrics {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 8px;
+				padding-top: 12px;
+				border-top: 1px solid rgba(185, 199, 210, 0.24);
+			}
+
+			.case-metric__num {
+				display: block;
+				font-family: var(--font-display);
+				font-size: 16px;
+				font-weight: 700;
+				color: #B9C7D2;
+			}
+
+			.case-metric__lbl {
+				display: block;
+				font-size: 11px;
+				color: #989398;
+			}
+
+			/* Full Video Modal Player (#627C8C Cinema Backdrop + Strict 16:9 Iframe) */
+			.reel-modal {
+				position: fixed;
+				inset: 0;
+				z-index: 100;
+				background-color: #627C8C;
+				display: flex;
+				flex-direction: column;
+				opacity: 0;
+				pointer-events: none;
+				transition: opacity 260ms ease;
+			}
+
+			.reel-modal.is-open {
+				opacity: 1;
+				pointer-events: auto;
+			}
+
+			.reel-modal__bar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+				padding: 14px clamp(18px, 4vw, 44px);
+				background-color: #627C8C;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+			}
+
+			.reel-modal__info {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				min-width: 0;
+			}
+
+			.reel-modal__tag {
+				font-family: var(--font-display);
+				font-size: 12px;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: #B9C7D2;
+				padding: 4px 10px;
+				border: 1px solid rgba(185, 199, 210, 0.50);
+				flex-shrink: 0;
+			}
+
+			.reel-modal__title {
+				font-family: var(--font-display);
+				font-size: 20px;
+				font-weight: 600;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: #FFFFFF;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+
+			.reel-modal__close {
+				font-family: var(--font-display);
+				font-size: 13px;
+				font-weight: 600;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				padding: 10px 20px;
+				background-color: #E93C35;
+				color: #FFFFFF;
+				border: 1px solid rgba(255, 255, 255, 0.22);
+				border-radius: var(--radius-xs);
+				flex-shrink: 0;
+				transition: background-color var(--transition-fast), color var(--transition-fast);
+			}
+
+			.reel-modal__close:hover {
+				background-color: #B9C7D2;
+				color: #2B3034;
+			}
+
+			.reel-modal__frame {
+				position: relative;
+				flex: 1;
+				min-height: 0;
+				width: 100%;
+				overflow: hidden;
+				background-color: #627C8C;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: clamp(12px, 2.5vw, 28px);
+				container-type: size;
+			}
+
+			.reel-modal__frame iframe {
+				width: min(100cqw, calc(100cqh * 16 / 9));
+				height: min(100cqh, calc(100cqw * 9 / 16));
+				border: 0;
+				display: block;
+				color-scheme: light;
+				background: transparent;
+			}
+
+			/* Section 5: Pricing Packages */
+			.pricing {
+				padding: clamp(64px, 8vw, 104px) 0;
+				background-color: var(--bg-canvas);
+			}
+
+			.pricing__top {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 20px;
+				margin-bottom: clamp(32px, 4vw, 46px);
+			}
+
+			.pricing__top .section-head {
+				margin-bottom: 0;
+			}
+
+			.mode-switch {
+				display: inline-flex;
+				padding: 4px;
+				background-color: var(--bg-surface);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-xs);
+				gap: 4px;
+			}
+
+			.mode-switch__btn {
+				font-family: var(--font-display);
+				font-size: 13px;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				padding: 10px 16px;
+				border-radius: var(--radius-xs);
+				color: var(--text-secondary);
+				transition: background-color var(--transition-fast), color var(--transition-fast);
+			}
+
+			.mode-switch__btn.is-active {
+				background-color: var(--accent);
+				color: #FFFFFF;
+			}
+
+			.pricing__grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 22px;
+				align-items: stretch;
+			}
+
+			@media (max-width: 960px) {
+				.pricing__grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.plan-card {
+				position: relative;
+				background-color: var(--bg-surface);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-sm);
+				padding: 30px 26px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 24px;
+			}
+
+			.plan-card--featured {
+				border-color: var(--accent);
+				background: linear-gradient(170deg, rgba(233, 60, 53, 0.16) 0%, var(--bg-surface) 60%);
+				box-shadow: var(--shadow-card);
+			}
+
+			.plan-card__badge {
+				display: inline-block;
+				align-self: flex-start;
+				font-family: var(--font-display);
+				font-size: 11.5px;
+				font-weight: 600;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				padding: 4px 10px;
+				border-radius: var(--radius-xs);
+				background-color: rgba(98, 124, 140, 0.36);
+				color: var(--teal-ice);
+				margin-bottom: 12px;
+			}
+
+			.light .plan-card__badge {
+				color: #2B3034;
+			}
+
+			.plan-card--featured .plan-card__badge {
+				background-color: var(--accent);
+				color: #FFFFFF;
+			}
+
+			.plan-card__name {
+				font-family: var(--font-display);
+				font-size: 28px;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.03em;
+				color: var(--text-primary);
+			}
+
+			.plan-card__volume {
+				font-size: 14px;
+				color: var(--teal-ice);
+				font-weight: 600;
+				margin-top: 4px;
+			}
+
+			.light .plan-card__volume {
+				color: #E93C35;
+			}
+
+			.plan-card__price {
+				font-family: var(--font-display);
+				font-size: clamp(34px, 3.2vw, 44px);
+				font-weight: 700;
+				color: var(--text-primary);
+				margin: 16px 0 8px;
+			}
+
+			.plan-card__note {
+				font-size: 14px;
+				color: var(--text-secondary);
+				margin-bottom: 18px;
+			}
+
+			.plan-card__list {
+				list-style: none;
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				padding-top: 16px;
+				border-top: 1px solid var(--border-subtle);
+			}
+
+			.plan-card__list li {
+				position: relative;
+				padding-left: 20px;
+				font-size: 14.5px;
+				color: var(--text-secondary);
+			}
+
+			.plan-card__list li::before {
+				content: "";
+				position: absolute;
+				left: 0;
+				top: 8px;
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background-color: var(--teal-ice);
+			}
+
+			.plan-card--featured .plan-card__list li::before {
+				background-color: var(--accent);
+			}
+
+			/* Section 6: Results & Client Logos */
+			.results {
+				padding: clamp(60px, 7.5vw, 96px) 0;
+				background-color: var(--bg-surface);
+				border-top: 1px solid var(--border-subtle);
+				border-bottom: 1px solid var(--border-subtle);
+			}
+
+			.clients-bar {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 20px;
+				padding: 20px 24px;
+				margin-bottom: 32px;
+				background-color: #2B3034;
+				border: 1px solid rgba(185, 199, 210, 0.24);
+				border-radius: var(--radius-sm);
+			}
+
+			.clients-bar__slot {
+				height: 36px;
+				display: inline-flex;
+				align-items: center;
+			}
+
+			.clients-bar__logo {
+				max-height: 28px;
+				max-width: 120px;
+				width: auto;
+				object-fit: contain;
+				opacity: 0.86;
+			}
+
+			.clients-bar__logo--pill {
+				background-color: rgba(185, 199, 210, 0.94);
+				padding: 4px 10px;
+				border-radius: var(--radius-xs);
+			}
+
+			.results__grid {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 20px;
+			}
+
+			@media (max-width: 960px) {
+				.results__grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.result-card {
+				background-color: var(--bg-canvas);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-sm);
+				padding: 24px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 18px;
+			}
+
+			.result-card__delta {
+				font-family: var(--font-display);
+				font-size: 20px;
+				font-weight: 700;
+				color: var(--teal-ice);
+				text-transform: uppercase;
+			}
+
+			.light .result-card__delta {
+				color: #E93C35;
+			}
+
+			.result-card__quote {
+				font-size: 15px;
+				line-height: 1.62;
+				color: var(--text-primary);
+			}
+
+			.result-card__author {
+				font-family: var(--font-display);
+				font-size: 13px;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--text-muted);
+				padding-top: 12px;
+				border-top: 1px solid var(--border-subtle);
+			}
+
+			/* Section 7: FAQ Accordion */
+			.faq {
+				padding: clamp(60px, 7.5vw, 96px) 0;
+				background-color: var(--bg-canvas);
+			}
+
+			.faq__list {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 16px;
+				align-items: start;
+			}
+
+			@media (max-width: 860px) {
+				.faq__list {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.faq-item {
+				background-color: var(--bg-surface);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-sm);
+				overflow: hidden;
+				transition: border-color var(--transition-fast);
+			}
+
+			.faq-item.is-open {
+				border-color: var(--teal-ice);
+			}
+
+			.faq-item__trigger {
+				width: 100%;
+				padding: 20px 22px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+				text-align: left;
+				font-family: var(--font-display);
+				font-size: 18px;
+				font-weight: 500;
+				letter-spacing: 0.02em;
+				color: var(--text-primary);
+			}
+
+			.faq-item__icon {
+				width: 28px;
+				height: 28px;
+				border-radius: 50%;
+				border: 1px solid var(--border-subtle);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				flex-shrink: 0;
+				color: var(--teal-ice);
+				transition: transform 220ms ease, background-color var(--transition-fast);
+			}
+
+			.light .faq-item__icon {
+				color: #2B3034;
+			}
+
+			.faq-item.is-open .faq-item__icon {
+				transform: rotate(45deg);
+				background-color: var(--accent);
+				border-color: var(--accent);
+				color: #FFFFFF;
+			}
+
+			.faq-item__panel {
+				display: none;
+				padding: 0 22px 20px;
+				font-size: 14.5px;
+				line-height: 1.65;
+				color: var(--text-secondary);
+			}
+
+			.faq-item.is-open .faq-item__panel {
+				display: block;
+			}
+
+			/* Section 8: Brief CTA & Contacts */
+			.brief {
+				padding: clamp(64px, 8vw, 108px) 0;
+				background:
+					radial-gradient(circle at 86% 18%, rgba(98, 124, 140, 0.36), transparent 48%),
+					radial-gradient(circle at 12% 84%, rgba(233, 60, 53, 0.30), transparent 52%),
+					#2B3034;
+				color: #B9C7D2;
+				border-top: 1px solid rgba(185, 199, 210, 0.24);
+			}
+
+			.brief .section-title {
+				color: #FFFFFF;
+			}
+
+			.brief .section-subtitle {
+				color: #B9C7D2;
+			}
+
+			.brief .section-eyebrow {
+				color: #B9C7D2;
+				background-color: rgba(98, 124, 140, 0.36);
+				border-color: rgba(185, 199, 210, 0.42);
+			}
+
+			.brief__grid {
+				display: grid;
+				grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+				gap: clamp(28px, 5vw, 56px);
+				align-items: start;
+			}
+
+			@media (max-width: 900px) {
+				.brief__grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.brief__magnet {
+				padding: 18px 20px;
+				background-color: rgba(233, 60, 53, 0.22);
+				border: 1px solid rgba(233, 60, 53, 0.65);
+				border-radius: var(--radius-sm);
+				margin-bottom: 24px;
+			}
+
+			.brief__magnet strong {
+				display: block;
+				font-family: var(--font-display);
+				font-size: 16px;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: #FFFFFF;
+				margin-bottom: 4px;
+			}
+
+			.brief__magnet p {
+				font-size: 14px;
+				color: rgba(185, 199, 210, 0.88);
+			}
+
+			.brief__socials {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+			}
+
+			.social-pill {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				padding: 11px 18px;
+				background-color: rgba(98, 124, 140, 0.28);
+				border: 1px solid rgba(185, 199, 210, 0.38);
+				border-radius: var(--radius-xs);
+				font-family: var(--font-display);
+				font-size: 13.5px;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: #FFFFFF;
+				transition: background-color var(--transition-fast), border-color var(--transition-fast);
+			}
+
+			.social-pill:hover {
+				background-color: #E93C35;
+				border-color: #B9C7D2;
+			}
+
+			.brief-form {
+				background-color: #353B40;
+				border: 1px solid rgba(185, 199, 210, 0.30);
+				border-radius: var(--radius-sm);
+				padding: clamp(24px, 3.5vw, 34px);
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 16px;
+			}
+
+			@media (max-width: 600px) {
+				.brief-form {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			.field {
+				display: flex;
+				flex-direction: column;
+				gap: 7px;
+			}
+
+			.field--full {
+				grid-column: 1 / -1;
+			}
+
+			.field label {
+				font-family: var(--font-display);
+				font-size: 12.5px;
+				letter-spacing: 0.10em;
+				text-transform: uppercase;
+				color: #B9C7D2;
+			}
+
+			.field input,
+			.field select,
+			.field textarea {
+				width: 100%;
+				padding: 12px 14px;
+				background-color: #2B3034;
+				border: 1px solid rgba(185, 199, 210, 0.32);
+				border-radius: var(--radius-xs);
+				color: #B9C7D2;
+				font-size: 14.5px;
+				transition: border-color var(--transition-fast);
+			}
+
+			.field input:focus,
+			.field select:focus,
+			.field textarea:focus {
+				outline: none;
+				border-color: #B9C7D2;
+			}
+
+			.field textarea {
+				min-height: 92px;
+				resize: vertical;
+			}
+
+			.brief-form__status {
+				display: none;
+				grid-column: 1 / -1;
+				padding: 16px;
+				background-color: rgba(98, 124, 140, 0.45);
+				border: 1px solid #B9C7D2;
+				border-radius: var(--radius-xs);
+				color: #FFFFFF;
+				font-size: 14.5px;
+				line-height: 1.55;
+			}
+
+			.brief-form__status.is-visible {
+				display: block;
+			}
+
+			.brief-form__tg-link {
+				display: inline-flex;
+				margin-top: 10px;
+				color: #B9C7D2;
+				text-decoration: underline;
+				font-weight: 600;
+			}
+
+			/* Footer */
+			.footer {
+				background-color: #2B3034;
+				border-top: 1px solid rgba(185, 199, 210, 0.20);
+				padding: 34px 0;
+				color: rgba(185, 199, 210, 0.78);
+			}
+
+			.footer__inner {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 18px;
+			}
+
+			.footer__nav {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 20px;
+			}
+
+			.footer__nav a {
+				font-family: var(--font-display);
+				font-size: 13px;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: #B9C7D2;
+			}
+
+			.footer__nav a:hover {
+				color: #FFFFFF;
+			}
+
+			.footer__copy {
+				font-size: 13px;
+				color: #989398;
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+
+				*,
+				*::before,
+				*::after {
+					transition-duration: 0.01ms !important;
+					animation-duration: 0.01ms !important;
+					animation-iteration-count: 1 !important;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header class="header" id="site-header">
+			<div class="container header__row">
+				<a href="#hero" class="brand" aria-label="YAROVISION на головну">
+					<span class="brand__mark" aria-hidden="true"><span class="brand__rec"></span></span>
+					<span class="brand__name">YAROVISION</span>
+				</a>
+
+				<nav class="header-nav" aria-label="Основна навігація">
+					<a href="#stages" class="header-nav__link">Етапи</a>
+					<a href="#formats" class="header-nav__link">Формати</a>
+					<a href="#cases" class="header-nav__link">Кейси</a>
+					<a href="#pricing" class="header-nav__link" hidden>Тарифи</a>
+					<a href="#faq" class="header-nav__link" hidden>FAQ</a>
+					<a href="#brief" class="header-nav__link">Контакти</a>
+				</nav>
+
+				<div class="header__actions">
+					<button
+						type="button"
+						class="theme-toggle"
+						id="theme-toggle"
+						aria-label="Перемкнути світлу тему"
+						title="Перемкнути тему"
+					>
+						<svg
+							class="theme-icon-sun"
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<circle cx="12" cy="12" r="4"></circle>
+							<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+						</svg>
+						<svg
+							class="theme-icon-moon"
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+						</svg>
+					</button>
+					<a href="#brief" class="btn btn--primary header__cta">Замовити Reels</a>
+					<button type="button" class="burger-btn" id="burger-btn" aria-label="Відкрити меню" aria-expanded="false">
+						<span></span>
+						<span></span>
+						<span></span>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+			<div class="mobile-drawer__panel">
+				<div>
+					<div class="mobile-drawer__top">
+						<span class="brand__name">YAROVISION</span>
+						<button type="button" class="mobile-drawer__close" id="drawer-close" aria-label="Закрити меню">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+								<path d="M18 6L6 18M6 6l12 12"></path>
+							</svg>
+						</button>
+					</div>
+					<nav class="mobile-drawer__links" aria-label="Мобільна навігація">
+						<a href="#stages" class="mobile-drawer__link">Етапи створення</a>
+						<a href="#formats" class="mobile-drawer__link">Формати Reels</a>
+						<a href="#cases" class="mobile-drawer__link">Кейси 9:16</a>
+						<a href="#pricing" class="mobile-drawer__link" hidden>Пакети й тарифи</a>
+						<a href="#faq" class="mobile-drawer__link" hidden>Часті питання</a>
+						<a href="#brief" class="mobile-drawer__link">Замовити Reels</a>
+					</nav>
+				</div>
+				<a href="#brief" class="btn btn--primary">Отримати концепцію 3 Reels</a>
+			</div>
+		</div>
+
+		<main>
+			<!-- Section 1: Hero -->
+			<section class="hero" id="hero">
+				<canvas class="hero__canvas" id="hero-dot-field" aria-hidden="true"></canvas>
+				<div class="hero__scrim" aria-hidden="true"></div>
+				<div class="container hero__grid">
+					<div>
+						<div class="hero__badge">
+							<span class="hero__badge-dot" aria-hidden="true"></span>
+							<span>REELS · TIKTOK · SHORTS PRODUCTION</span>
+						</div>
+						<h1 class="hero__title">YAROVISION</h1>
+						<p class="hero__kicker">Студія вертикального відеопродакшну 9:16</p>
+						<p class="hero__lead">
+							Створюємо вертикальні відео, які зупиняють скрол і перетворюють перегляди на заявки. Повний цикл виробництва під ключ: від аналізу хуків і сценарію до 3D-анімації, саунд-дизайну, монтажу й обкладинок у сітку профілю.
+						</p>
+						<div class="hero__cta-row">
+							<a href="#brief" class="btn btn--primary">Замовити пакет Reels</a>
+							<a href="#cases" class="btn btn--outline">Дивитись кейси</a>
+						</div>
+						<div class="hero__stats">
+							<div>
+								<span class="hero-stat__val">300<span>+</span></span>
+								<span class="hero-stat__label">Змонтованих Reels та 3D-шоурілів</span>
+							</div>
+							<div>
+								<span class="hero-stat__val">3 <span>сек</span></span>
+								<span class="hero-stat__label">Фокус на сильний візуальний хук</span>
+							</div>
+							<div>
+								<span class="hero-stat__val">5-7 <span>днів</span></span>
+								<span class="hero-stat__label">До першої готової серії роликів</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="hero__frames" aria-label="Прев'ю вертикальних шоурілів">
+						<button
+							type="button"
+							class="hero-reel"
+							data-vimeo="656502337"
+							data-title="Discord Commercial Reel"
+							aria-label="Дивитись кейс Discord зі звуком"
+						>
+							<img src="assets/images/discord_img.png" alt="Discord 3D Reels прев'ю" />
+							<div class="hero-reel__overlay">
+								<div class="hero-reel__top">
+									<span class="hero-reel__tag">9:16 · 3D</span>
+									<span>01</span>
+								</div>
+								<span class="hero-reel__play" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+								</span>
+								<div>
+									<span class="hero-reel__meta-title">Discord</span>
+									<span class="hero-reel__meta-stat">480K+ переглядів</span>
+								</div>
+							</div>
+						</button>
+
+						<button
+							type="button"
+							class="hero-reel"
+							data-vimeo="719868813"
+							data-title="Phoenixcore Hardware Launch"
+							aria-label="Дивитись кейс Phoenixcore зі звуком"
+						>
+							<img src="assets/images/phoenixcore.png" alt="Phoenixcore товарний Reel прев'ю" />
+							<div class="hero-reel__overlay">
+								<div class="hero-reel__top">
+									<span class="hero-reel__tag">9:16 · ADS</span>
+									<span>02</span>
+								</div>
+								<span class="hero-reel__play" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+								</span>
+								<div>
+									<span class="hero-reel__meta-title">Phoenixcore</span>
+									<span class="hero-reel__meta-stat">64% утримання</span>
+								</div>
+							</div>
+						</button>
+
+						<button
+							type="button"
+							class="hero-reel"
+							data-vimeo="859359045"
+							data-title="Immutable X Storytelling"
+							aria-label="Дивитись кейс Immutable X зі звуком"
+						>
+							<img src="assets/images/immutable_img.png" alt="Immutable X сторітелінг Reel прев'ю" />
+							<div class="hero-reel__overlay">
+								<div class="hero-reel__top">
+									<span class="hero-reel__tag">9:16 · LOOKDEV</span>
+									<span>03</span>
+								</div>
+								<span class="hero-reel__play" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+								</span>
+								<div>
+									<span class="hero-reel__meta-title">Immutable X</span>
+									<span class="hero-reel__meta-stat">CTR x2.8 в Ads</span>
+								</div>
+							</div>
+						</button>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 2: Video Creation Stages -->
+			<section class="stages" id="stages">
+				<div class="container">
+					<div class="stages__top">
+						<div class="section-head">
+							<span class="section-eyebrow">Розділ 02 · Виробничий конвеєр</span>
+							<h2 class="section-title">Етапи створення відеоматеріалів</h2>
+							<p class="section-subtitle">
+								Прозорий процес від дослідження ніші до готових роликів формату 9:16. Кожен крок має фіксований термін і конкретний результат для вашого бізнесу.
+							</p>
+						</div>
+						<div class="stages__pipeline-pill">
+							<span>Повний цикл:</span>
+							<strong>01 -> 06 · від 5 днів</strong>
+						</div>
+					</div>
+
+					<div class="stages__grid" id="stages-grid">
+						<article class="stage-card is-active" tabindex="0">
+							<div>
+								<div class="stage-card__head">
+									<span class="stage-card__num">01</span>
+									<span class="stage-card__time">1-2 дні</span>
+								</div>
+								<h3 class="stage-card__title">Бриф та аналіз хуків</h3>
+								<p class="stage-card__desc">
+									Вивчаємо продукт, цільову аудиторію, конкурентів у Instagram Reels та TikTok. Формуємо матрицю тем, які алгоритми активно просувають.
+								</p>
+							</div>
+							<div class="stage-card__artifact">
+								<span class="stage-card__artifact-label">Результат етапу</span>
+								<span class="stage-card__artifact-val">Карта ідей на 10-20 роликів і база тригерних хуків</span>
+							</div>
+						</article>
+
+						<article class="stage-card" tabindex="0">
+							<div>
+								<div class="stage-card__head">
+									<span class="stage-card__num">02</span>
+									<span class="stage-card__time">1-2 дні</span>
+								</div>
+								<h3 class="stage-card__title">Сценарій Hook-Value-CTA</h3>
+								<p class="stage-card__desc">
+									Прописуємо перші 3 секунди (візуальний + текстовий гачок), основну цінність ролика, динаміку зміни планів і заклик до цільової дії.
+								</p>
+							</div>
+							<div class="stage-card__artifact">
+								<span class="stage-card__artifact-label">Результат етапу</span>
+								<span class="stage-card__artifact-val">Готові сценарії з таймінгом, субтитрами та списком кадрів</span>
+							</div>
+						</article>
+
+						<article class="stage-card" tabindex="0">
+							<div>
+								<div class="stage-card__head">
+									<span class="stage-card__num">03</span>
+									<span class="stage-card__time">1-2 дні</span>
+								</div>
+								<h3 class="stage-card__title">Препродакшн та підготовка</h3>
+								<p class="stage-card__desc">
+									Підбираємо локації, світлову схему й візуальні референси, складаємо графік зйомки або збираємо 3D-асети та B-roll для дистанційної роботи.
+								</p>
+							</div>
+							<div class="stage-card__artifact">
+								<span class="stage-card__artifact-label">Результат етапу</span>
+								<span class="stage-card__artifact-val">Чекліст зйомки (call sheet), референс-борд і техзавдання</span>
+							</div>
+						</article>
+
+						<article class="stage-card" tabindex="0">
+							<div>
+								<div class="stage-card__head">
+									<span class="stage-card__num">04</span>
+									<span class="stage-card__time">1-3 дні</span>
+								</div>
+								<h3 class="stage-card__title">Зйомка або 3D-продакшн</h3>
+								<p class="stage-card__desc">
+									Проводимо студійну чи виїзну зйомку 4K у безпечному вертикальному кадруванні або створюємо фотореалістичну 3D/моушн-графіку продукту.
+								</p>
+							</div>
+							<div class="stage-card__artifact">
+								<span class="stage-card__artifact-label">Результат етапу</span>
+								<span class="stage-card__artifact-val">Чисті вихідники 4K зі світлом, звуком і запасом перебивок</span>
+							</div>
+						</article>
+
+						<article class="stage-card" tabindex="0">
+							<div>
+								<div class="stage-card__head">
+									<span class="stage-card__num">05</span>
+									<span class="stage-card__time">2-4 дні</span>
+								</div>
+								<h3 class="stage-card__title">Монтаж, SFX і кінетичні титри</h3>
+								<p class="stage-card__desc">
+									Монтуємо ритмічні ролики зі зміною кадру кожні 1.5-2.5 сек, робимо кольорокорекцію, додаємо саунд-дизайн і титри під безпечні зони UI.
+								</p>
+							</div>
+							<div class="stage-card__artifact">
+								<span class="stage-card__artifact-label">Результат етапу</span>
+								<span class="stage-card__artifact-val">Чорновий та чистовий монтаж із раундом точкових правок</span>
+							</div>
+						</article>
+
+						<article class="stage-card" tabindex="0">
+							<div>
+								<div class="stage-card__head">
+									<span class="stage-card__num">06</span>
+									<span class="stage-card__time">1 день</span>
+								</div>
+								<h3 class="stage-card__title">Експорт 9:16 і обкладинки</h3>
+								<p class="stage-card__desc">
+									Рендеримо файли без втрати чіткості під алгоритми Instagram, TikTok і Shorts, оформлюємо єдині обкладинки у стрічку та даємо план запуску.
+								</p>
+							</div>
+							<div class="stage-card__artifact">
+								<span class="stage-card__artifact-label">Результат етапу</span>
+								<span class="stage-card__artifact-val">Готові Reels 1080x1920 + обкладинки 4:5 + гід публікації</span>
+							</div>
+						</article>
+					</div>
+
+					<div class="stages__banner">
+						<p class="stages__banner-text">
+							<strong>Маєте вже відзняті матеріали?</strong> Можемо підключитися з Етапу 05: зробимо динамічний монтаж, 3D-акценти, звук та обкладинки.
+						</p>
+						<a href="#brief" class="btn btn--primary" id="stage5-cta">Підключити монтаж</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 3: Formats -->
+			<section class="formats" id="formats">
+				<div class="container">
+					<div class="section-head">
+						<span class="section-eyebrow">Розділ 03 · Напрямки</span>
+						<h2 class="section-title">Формати Reels, які ми виробляємо</h2>
+						<p class="section-subtitle">
+							Підбираємо візуальну мову під вашу бізнес-задачу: від особистого бренду експерта до 3D-презентації нового продукту.
+						</p>
+					</div>
+
+					<div class="formats__grid">
+						<article class="format-card">
+							<div>
+								<div class="format-card__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+										<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+										<path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"></path>
+									</svg>
+								</div>
+								<h3 class="format-card__title">Експертні / Talking Head</h3>
+								<p class="format-card__desc">
+									Динамічний сторітелінг зі зміною крупності, інфографікою, підкладками B-roll та акцентними субтитрами для системного продажу послуг.
+								</p>
+							</div>
+							<div class="format-card__tags">
+								<span class="format-tag">Особистий бренд</span>
+								<span class="format-tag">Ліди з профілю</span>
+							</div>
+						</article>
+
+						<article class="format-card">
+							<div>
+								<div class="format-card__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+										<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+										<polyline points="2 17 12 22 22 17"></polyline>
+										<polyline points="2 12 12 17 22 12"></polyline>
+									</svg>
+								</div>
+								<h3 class="format-card__title">Комерційні та товарні</h3>
+								<p class="format-card__desc">
+									Макро-плани, швидкі переходи, чітка демонстрація переваг продукту та сильний фінальний оффер для e-commerce та таргетованої реклами.
+								</p>
+							</div>
+							<div class="format-card__tags">
+								<span class="format-tag">E-commerce</span>
+								<span class="format-tag">Performance Ads</span>
+							</div>
+						</article>
+
+						<article class="format-card">
+							<div>
+								<div class="format-card__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+										<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+										<polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+										<line x1="12" y1="22.08" x2="12" y2="12"></line>
+									</svg>
+								</div>
+								<h3 class="format-card__title">3D / Motion Reels</h3>
+								<p class="format-card__desc">
+									Комп'ютерна графіка, фізика матеріалів, вибух-схеми пристроїв та візуальні метафори, які неможливо зняти звичайною камерою.
+								</p>
+							</div>
+							<div class="format-card__tags">
+								<span class="format-tag">CGI / Motion</span>
+								<span class="format-tag">Wow-хук</span>
+							</div>
+						</article>
+
+						<article class="format-card">
+							<div>
+								<div class="format-card__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+										<rect x="7" y="2" width="10" height="20" rx="2"></rect>
+										<line x1="12" y1="18" x2="12.01" y2="18"></line>
+									</svg>
+								</div>
+								<h3 class="format-card__title">UGC та нативні огляди</h3>
+								<p class="format-card__desc">
+									Природна подача «від першої особи», розпакування, живі сценарії «біль -> рішення», що викликають довіру й дають високий CTR.
+								</p>
+							</div>
+							<div class="format-card__tags">
+								<span class="format-tag">Нативність</span>
+								<span class="format-tag">Високий CTR</span>
+							</div>
+						</article>
+
+						<article class="format-card">
+							<div>
+								<div class="format-card__icon" aria-hidden="true">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+										<polygon points="5 3 19 12 5 21 5 3"></polygon>
+									</svg>
+								</div>
+								<h3 class="format-card__title">Трендові та подкаст-нарізки</h3>
+								<p class="format-card__desc">
+									Швидка адаптація актуальних аудіотрендів під ваш бренд і перетворення довгих інтерв'ю чи подкастів на серію вірусних роликів.
+								</p>
+							</div>
+							<div class="format-card__tags">
+								<span class="format-tag">TikTok / Shorts</span>
+								<span class="format-tag">Швидкі охоплення</span>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 4: Interactive 9:16 Cases -->
+			<section class="cases" id="cases">
+				<div class="container">
+					<div class="cases__header">
+						<div class="section-head">
+							<span class="section-eyebrow">Розділ 04 · Портфоліо 9:16</span>
+							<h2 class="section-title">Кейси та результати</h2>
+							<p class="section-subtitle">
+								Натисніть на будь-який кейс, щоб переглянути повну версію зі звуком. Легкий розфокус зникає при наведенні та старті відтворення.
+							</p>
+						</div>
+
+						<div class="cases__filters" role="tablist" aria-label="Фільтр кейсів">
+							<button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Усі</button>
+							<button type="button" class="filter-btn" data-filter="commercial" role="tab" aria-selected="false">Комерція</button>
+							<button type="button" class="filter-btn" data-filter="motion" role="tab" aria-selected="false">3D / Motion</button>
+							<button type="button" class="filter-btn" data-filter="brand" role="tab" aria-selected="false">Бренд</button>
+						</div>
+					</div>
+
+					<div class="cases__grid">
+						<article
+							class="case-card"
+							data-cat="commercial motion"
+							data-vimeo="656502337"
+							data-title="Discord Commercial"
+							tabindex="0"
+							role="button"
+							aria-label="Відкрити кейс Discord"
+						>
+							<div class="case-card__media">
+								<img src="assets/images/discord_img.png" alt="Кейс Discord 3D моушн" />
+							</div>
+							<div class="case-card__scrim" aria-hidden="true"></div>
+							<div class="case-card__top">
+								<span class="case-card__cat">Комерція · 3D</span>
+							</div>
+							<span class="case-card__play" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+							</span>
+							<div class="case-card__bottom">
+								<h3 class="case-card__title">Discord</h3>
+								<p class="case-card__desc">Динамічна комерційна 3D-графіка та предметна презентація для швидкого захоплення уваги.</p>
+								<div class="case-card__metrics">
+									<div><span class="case-metric__num">480K</span><span class="case-metric__lbl">переглядів</span></div>
+									<div><span class="case-metric__num">62%</span><span class="case-metric__lbl">утримання</span></div>
+									<div><span class="case-metric__num">x2.4</span><span class="case-metric__lbl">збережень</span></div>
+								</div>
+							</div>
+						</article>
+
+						<article
+							class="case-card"
+							data-cat="commercial motion"
+							data-vimeo="719868813"
+							data-title="Phoenixcore Hardware"
+							tabindex="0"
+							role="button"
+							aria-label="Відкрити кейс Phoenixcore"
+						>
+							<div class="case-card__media">
+								<img src="assets/images/phoenixcore.png" alt="Кейс Phoenixcore 3D візуалізація" />
+							</div>
+							<div class="case-card__scrim" aria-hidden="true"></div>
+							<div class="case-card__top">
+								<span class="case-card__cat">Товарний запуск</span>
+							</div>
+							<span class="case-card__play" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+							</span>
+							<div class="case-card__bottom">
+								<h3 class="case-card__title">Phoenixcore</h3>
+								<p class="case-card__desc">Фотореалістичне освітлення та механічне розкриття продукту для рекламної кампанії.</p>
+								<div class="case-card__metrics">
+									<div><span class="case-metric__num">310K</span><span class="case-metric__lbl">переглядів</span></div>
+									<div><span class="case-metric__num">3.1%</span><span class="case-metric__lbl">CTR в Ads</span></div>
+									<div><span class="case-metric__num">+140</span><span class="case-metric__lbl">заявок</span></div>
+								</div>
+							</div>
+						</article>
+
+						<article
+							class="case-card"
+							data-cat="brand motion"
+							data-vimeo="859359045"
+							data-title="Immutable X Storytelling"
+							tabindex="0"
+							role="button"
+							aria-label="Відкрити кейс Immutable X"
+						>
+							<div class="case-card__media">
+								<img src="assets/images/immutable_img.png" alt="Кейс Immutable X персонажна анімація" />
+							</div>
+							<div class="case-card__scrim" aria-hidden="true"></div>
+							<div class="case-card__top">
+								<span class="case-card__cat">Бренд · Сторітелінг</span>
+							</div>
+							<span class="case-card__play" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+							</span>
+							<div class="case-card__bottom">
+								<h3 class="case-card__title">Immutable X</h3>
+								<p class="case-card__desc">Стилізована анімація персонажа та емоційний хук у перші 2 секунди відео.</p>
+								<div class="case-card__metrics">
+									<div><span class="case-metric__num">620K</span><span class="case-metric__lbl">переглядів</span></div>
+									<div><span class="case-metric__num">68%</span><span class="case-metric__lbl">додивляння</span></div>
+									<div><span class="case-metric__num">4.9K</span><span class="case-metric__lbl">репостів</span></div>
+								</div>
+							</div>
+						</article>
+
+						<article
+							class="case-card"
+							data-cat="brand"
+							data-vimeo="859364997"
+							data-title="ILSy Brand Identity"
+							tabindex="0"
+							role="button"
+							aria-label="Відкрити кейс ILSy"
+						>
+							<div class="case-card__media">
+								<img src="assets/images/ilsy.png" alt="Кейс ILSy бренд-моушн" />
+							</div>
+							<div class="case-card__scrim" aria-hidden="true"></div>
+							<div class="case-card__top">
+								<span class="case-card__cat">Бренд-айдентика</span>
+							</div>
+							<span class="case-card__play" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+							</span>
+							<div class="case-card__bottom">
+								<h3 class="case-card__title">ILSy</h3>
+								<p class="case-card__desc">Мінімалістична просторова графіка й чистий предметний композитинг для соцмереж.</p>
+								<div class="case-card__metrics">
+									<div><span class="case-metric__num">240K</span><span class="case-metric__lbl">переглядів</span></div>
+									<div><span class="case-metric__num">59%</span><span class="case-metric__lbl">утримання</span></div>
+									<div><span class="case-metric__num">+1.8K</span><span class="case-metric__lbl">підписок</span></div>
+								</div>
+							</div>
+						</article>
+
+						<article
+							class="case-card"
+							data-cat="motion"
+							data-vimeo="859366521"
+							data-title="Eagle 3D Environment"
+							tabindex="0"
+							role="button"
+							aria-label="Відкрити кейс Eagle"
+						>
+							<div class="case-card__media">
+								<img src="assets/images/eagle.png" alt="Кейс Eagle 3D оточення" />
+							</div>
+							<div class="case-card__scrim" aria-hidden="true"></div>
+							<div class="case-card__top">
+								<span class="case-card__cat">3D Сцена · SFX</span>
+							</div>
+							<span class="case-card__play" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+							</span>
+							<div class="case-card__bottom">
+								<h3 class="case-card__title">Eagle</h3>
+								<p class="case-card__desc">Атмосферне 3D-оточення, кінематографічне світло та щільний саунд-дизайн.</p>
+								<div class="case-card__metrics">
+									<div><span class="case-metric__num">395K</span><span class="case-metric__lbl">переглядів</span></div>
+									<div><span class="case-metric__num">65%</span><span class="case-metric__lbl">утримання</span></div>
+									<div><span class="case-metric__num">1.4s</span><span class="case-metric__lbl">темп монтаж</span></div>
+								</div>
+							</div>
+						</article>
+
+						<a
+							href="https://www.instagram.com/jshot27/reels/"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="case-card"
+							data-cat="commercial brand"
+							aria-label="Відкрити стрічку Instagram Reels"
+						>
+							<div class="case-card__media">
+								<img src="assets/images/reels.png" alt="Добірка вертикальних Instagram Reels" />
+							</div>
+							<div class="case-card__scrim" aria-hidden="true"></div>
+							<div class="case-card__top">
+								<span class="case-card__cat">Instagram Reels</span>
+							</div>
+							<span class="case-card__play" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+									<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+									<polyline points="15 3 21 3 21 9"></polyline>
+									<line x1="10" y1="14" x2="21" y2="3"></line>
+								</svg>
+							</span>
+							<div class="case-card__bottom">
+								<h3 class="case-card__title">Серія Reels</h3>
+								<p class="case-card__desc">Щотижневі короткі експерименти, B-roll мікси та рекламні вертикальні нарізки.</p>
+								<div class="case-card__metrics">
+									<div><span class="case-metric__num">1.2M+</span><span class="case-metric__lbl">загалом</span></div>
+									<div><span class="case-metric__num">9:16</span><span class="case-metric__lbl">формат</span></div>
+									<div><span class="case-metric__num">IG</span><span class="case-metric__lbl">відкрити</span></div>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 5: Pricing -->
+			<section class="pricing" id="pricing" hidden>
+				<div class="container">
+					<div class="pricing__top">
+						<div class="section-head">
+							<span class="section-eyebrow">Розділ 05 · Формат співпраці</span>
+							<h2 class="section-title">Пакети та тарифи</h2>
+							<p class="section-subtitle">
+								Обирайте повний продакшн під ключ або роботу з вашим відзнятим матеріалом, починаючи з Етапу 05.
+							</p>
+						</div>
+
+						<div class="mode-switch" role="tablist" aria-label="Режим розрахунку тарифів">
+							<button type="button" class="mode-switch__btn is-active" data-mode="full" role="tab" aria-selected="true">
+								Під ключ зі зйомкою / 3D
+							</button>
+							<button type="button" class="mode-switch__btn" data-mode="edit" role="tab" aria-selected="false">
+								Тільки монтаж (з Етапу 05)
+							</button>
+						</div>
+					</div>
+
+					<div class="pricing__grid">
+						<article class="plan-card">
+							<div>
+								<span class="plan-card__badge">Тест формату</span>
+								<h3 class="plan-card__name">Старт</h3>
+								<p class="plan-card__volume">6 Reels на місяць</p>
+								<p class="plan-card__price" data-full="$690" data-edit="$390">$690</p>
+								<p class="plan-card__note" data-full="Для першого запуску або тестування нової рубрики." data-edit="Монтаж 6 роликів з ваших вихідників за 5 днів.">
+									Для першого запуску або тестування нової рубрики.
+								</p>
+								<ul class="plan-card__list">
+									<li>Аналіз ніші та 6 тем із сильним хуком</li>
+									<li>Сценарії за структурою Hook-Value-CTA</li>
+									<li>Ритмічний монтаж, SFX і кінетичні субтитри</li>
+									<li>6 обкладинок 4:5 у сітку Instagram</li>
+								</ul>
+							</div>
+							<button type="button" class="btn btn--outline select-plan-btn" data-plan="Старт (6 Reels)">
+								Обрати Старт
+							</button>
+						</article>
+
+						<article class="plan-card plan-card--featured">
+							<div>
+								<span class="plan-card__badge">Оптимальний вибір</span>
+								<h3 class="plan-card__name">Ріст</h3>
+								<p class="plan-card__volume">12 Reels на місяць</p>
+								<p class="plan-card__price" data-full="$1 250" data-edit="$690">$1 250</p>
+								<p class="plan-card__note" data-full="Системна присутність у стрічці та стабільний потік лідів." data-edit="Пакет регулярного монтажу з 3D-акцентами та титрами.">
+									Системна присутність у стрічці та стабільний потік лідів.
+								</p>
+								<ul class="plan-card__list">
+									<li>Контент-стратегія та матриця хуків на місяць</li>
+									<li>1 знімальний день або 3D / B-roll продакшн</li>
+									<li>2 раунди правок по кожному ролику</li>
+									<li>Обкладинки + рекомендації щодо публікації</li>
+								</ul>
+							</div>
+							<button type="button" class="btn btn--primary select-plan-btn" data-plan="Ріст (12 Reels)">
+								Обрати Ріст
+							</button>
+						</article>
+
+						<article class="plan-card">
+							<div>
+								<span class="plan-card__badge">Повний масштаб</span>
+								<h3 class="plan-card__name">Масштаб</h3>
+								<p class="plan-card__volume">24 Reels на місяць</p>
+								<p class="plan-card__price" data-full="$2 290" data-edit="$1 190">$2 290</p>
+								<p class="plan-card__note" data-full="Щоденний вихід відео + A/B тестування рекламних хуків." data-edit="Виділений монтаж + адаптація креативів під Ads.">
+									Щоденний вихід відео + A/B тестування рекламних хуків.
+								</p>
+								<ul class="plan-card__list">
+									<li>Щотижнева аналітика утримання та залучення</li>
+									<li>A/B варіації перших 3 секунд під таргет</li>
+									<li>Індивідуальні 3D/моушн-сцени продукту</li>
+									<li>Пріоритетний дедлайн 48 годин на монтаж</li>
+								</ul>
+							</div>
+							<button type="button" class="btn btn--outline select-plan-btn" data-plan="Масштаб (24 Reels)">
+								Обрати Масштаб
+							</button>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 6: Results & Clients -->
+			<section class="results" id="results" hidden>
+				<div class="container">
+					<div class="section-head">
+						<span class="section-eyebrow">Розділ 06 · Довіра брендів</span>
+						<h2 class="section-title">Результати клієнтів</h2>
+						<p class="section-subtitle">
+							Компанії та команди, для яких ми створюємо візуальний контент, 3D-шоуріли й рекламні вертикальні ролики.
+						</p>
+					</div>
+
+					<div class="clients-bar" aria-label="Клієнти студії">
+						<div class="clients-bar__slot"><img class="clients-bar__logo" src="assets/images/discord.png" alt="Discord" /></div>
+						<div class="clients-bar__slot"><img class="clients-bar__logo clients-bar__logo--pill" src="assets/images/Fenix.png" alt="Fenix" /></div>
+						<div class="clients-bar__slot"><img class="clients-bar__logo" src="assets/images/isy.png" alt="ILSy" /></div>
+						<div class="clients-bar__slot"><img class="clients-bar__logo clients-bar__logo--pill" src="assets/images/immutable.png" alt="Immutable" /></div>
+						<div class="clients-bar__slot"><img class="clients-bar__logo" src="assets/images/bosy_coys.png" alt="Bosy Coys" /></div>
+					</div>
+
+					<div class="results__grid">
+						<article class="result-card">
+							<span class="result-card__delta">480K переглядів за 14 днів</span>
+							<p class="result-card__quote">
+								«Чітка розкадровка перших 3 секунд і швидкий темп монтажу вирішили проблему просідання утримання. Ролики почали стабільно виходити у рекомендації».
+							</p>
+							<span class="result-card__author">Запуск продукту · 3D &amp; Commercial Reels</span>
+						</article>
+
+						<article class="result-card">
+							<span class="result-card__delta">CTR креативів x2.8 в Instagram Ads</span>
+							<p class="result-card__quote">
+								«Передали сирі відео з телефону і отримали серію готових 9:16 роликів із графікою та чистим саундом, які одразу знизили вартість ліда».
+							</p>
+							<span class="result-card__author">E-commerce бренд · Пакет «Ріст» (Етап 05)</span>
+						</article>
+
+						<article class="result-card">
+							<span class="result-card__delta">+140 цільових заявок за місяць</span>
+							<p class="result-card__quote">
+								«Найцінніше: прозорі етапи роботи. За тиждень отримали готовий контент-план, сценарії й обкладинки, які ідеально зібрали візуал профілю».
+							</p>
+							<span class="result-card__author">Експертний блог · Повний цикл під ключ</span>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 7: FAQ -->
+			<section class="faq" id="faq" hidden>
+				<div class="container">
+					<div class="section-head">
+						<span class="section-eyebrow">Розділ 07 · Відповіді</span>
+						<h2 class="section-title">Часті запитання</h2>
+					</div>
+
+					<div class="faq__list">
+						<div class="faq-item is-open">
+							<button type="button" class="faq-item__trigger" aria-expanded="true">
+								<span>Що робити, якщо ми в іншому місті або я боюсь камери?</span>
+								<span class="faq-item__icon" aria-hidden="true">+</span>
+							</button>
+							<div class="faq-item__panel">
+								Ми налаштовуємо дистанційний продакшн: надаємо чітку схему світла під ваш телефон чи камеру, готуємо тексти під суфлер, або повністю закриваємо візуальну частину через 3D-анімацію та B-roll без вашої участі в кадрі.
+							</div>
+						</div>
+
+						<div class="faq-item">
+							<button type="button" class="faq-item__trigger" aria-expanded="false">
+								<span>Які терміни виробництва першої серії відео?</span>
+								<span class="faq-item__icon" aria-hidden="true">+</span>
+							</button>
+							<div class="faq-item__panel">
+								Перші готові Reels ви отримуєте через 5-7 робочих днів після затвердження брифу та сценаріїв (Етапи 01-02 займають 2-3 дні, монтаж та експорт 9:16 ще 3-4 дні).
+							</div>
+						</div>
+
+						<div class="faq-item">
+							<button type="button" class="faq-item__trigger" aria-expanded="false">
+								<span>Чи можна замовити лише монтаж або 3D-вставки?</span>
+								<span class="faq-item__icon" aria-hidden="true">+</span>
+							</button>
+							<div class="faq-item__panel">
+								Так, ви можете підключитися одразу з Етапу 05. Надсилаєте вихідники в хмару, а ми робимо динамічний монтаж, звуковий дизайн, анімовані субтитри й обкладинки.
+							</div>
+						</div>
+
+						<div class="faq-item">
+							<button type="button" class="faq-item__trigger" aria-expanded="false">
+								<span>Скільки кіл правок входить у вартість?</span>
+								<span class="faq-item__icon" aria-hidden="true">+</span>
+							</button>
+							<div class="faq-item__panel">
+								У кожен пакет входить 2 повноцінних раунди змістових та монтажних правок на кожен ролик, щоб довести темп, титри й кольорокорекцію до ідеалу.
+							</div>
+						</div>
+
+						<div class="faq-item">
+							<button type="button" class="faq-item__trigger" aria-expanded="false">
+								<span>У якому вигляді передаються готові матеріали?</span>
+								<span class="faq-item__icon" aria-hidden="true">+</span>
+							</button>
+							<div class="faq-item__panel">
+								Ви отримуєте структуровану папку з відеофайлами MP4 (1080x1920, високий бітрейт під вимоги Instagram Reels, TikTok і YouTube Shorts) плюс окремі обкладинки 4:5 для охайної сітки профілю.
+							</div>
+						</div>
+
+						<div class="faq-item">
+							<button type="button" class="faq-item__trigger" aria-expanded="false">
+								<span>Чи гарантуєте ви мільйонні охоплення?</span>
+								<span class="faq-item__icon" aria-hidden="true">+</span>
+							</button>
+							<div class="faq-item__panel">
+								Алгоритми соцмереж неможливо підкрутити штучно, тому ми гарантуємо якість продакшну, структуру сильного хуку та високий відсоток утримання уваги. Регулярність і тестування 3-секундних зачіпок системно масштабують охоплення й ліди.
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 8: Brief Form & Contacts -->
+			<section class="brief" id="brief">
+				<div class="container brief__grid">
+					<div>
+						<div class="section-head">
+							<span class="section-eyebrow">Розділ 08 · Старт проєкту</span>
+							<h2 class="section-title">Обговоримо ваші Reels</h2>
+							<p class="section-subtitle">
+								Залиште посилання на профіль і коротку задачу. Повернемося з пропозицією формату, розрахунком термінів і 3 ідеями перших роликів.
+							</p>
+						</div>
+
+						<div class="brief__magnet">
+							<strong>Бонус при зверненні: концепція 3 Reels безкоштовно</strong>
+							<p>Проаналізуємо ваш поточний акаунт і запропонуємо 3 сценарії хуків під вашу аудиторію.</p>
+						</div>
+
+						<div class="brief__socials">
+							<a href="https://t.me/jshot27" target="_blank" rel="noopener noreferrer" class="social-pill">Telegram · @jshot27</a>
+							<a href="https://www.instagram.com/jshot27" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
+							<a href="https://www.behance.net/jshot27" target="_blank" rel="noopener noreferrer" class="social-pill">Behance</a>
+						</div>
+					</div>
+
+					<form class="brief-form" id="brief-form">
+						<div class="field">
+							<label for="brief-name">Ваше ім'я</label>
+							<input type="text" id="brief-name" name="name" placeholder="Олександр" required />
+						</div>
+
+						<div class="field">
+							<label for="brief-contact">Telegram або телефон</label>
+							<input type="text" id="brief-contact" name="contact" placeholder="@username або +380..." required />
+						</div>
+
+						<div class="field">
+							<label for="brief-link">Instagram / TikTok / Сайт</label>
+							<input type="text" id="brief-link" name="link" placeholder="https://instagram.com/..." />
+						</div>
+
+						<div class="field">
+							<label for="brief-package">Формат / Пакет</label>
+							<select id="brief-package" name="package">
+								<option value="Старт (6 Reels)">Старт (6 Reels)</option>
+								<option value="Ріст (12 Reels)" selected>Ріст (12 Reels)</option>
+								<option value="Масштаб (24 Reels)">Масштаб (24 Reels)</option>
+								<option value="Тільки монтаж (Етап 05)">Тільки монтаж (з Етапу 05)</option>
+								<option value="3D / Motion Reels">Індивідуальний 3D / Motion Reels</option>
+							</select>
+						</div>
+
+						<div class="field field--full">
+							<label for="brief-notes">Коротко про задачу</label>
+							<textarea id="brief-notes" name="notes" placeholder="Ніша, ціль роликів, чи є вже відзнятий матеріал..."></textarea>
+						</div>
+
+						<button type="submit" class="btn btn--primary field--full">Отримати концепцію 3 Reels безкоштовно</button>
+
+						<div class="brief-form__status" id="brief-status" role="status" aria-live="polite"></div>
+					</form>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<div class="container footer__inner">
+				<a href="#hero" class="brand" aria-label="YAROVISION">
+					<span class="brand__mark" aria-hidden="true"><span class="brand__rec"></span></span>
+					<span class="brand__name">YAROVISION</span>
+				</a>
+
+				<nav class="footer__nav" aria-label="Навігація у футері">
+					<a href="#stages">Етапи</a>
+					<a href="#formats">Формати</a>
+					<a href="#cases">Кейси</a>
+					<a href="#pricing" hidden>Тарифи</a>
+					<a href="#faq" hidden>FAQ</a>
+					<a href="#brief">Бриф</a>
+				</nav>
+
+				<p class="footer__copy">YAROVISION · Вертикальний відеопродакшн 9:16. Усі права захищено.</p>
+			</div>
+		</footer>
+
+		<!-- Full Video Modal Player -->
+		<div class="reel-modal" id="reel-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reel-modal-title">
+			<div class="reel-modal__bar">
+				<div class="reel-modal__info">
+					<span class="reel-modal__tag">ПОВНЕ ВІДЕО</span>
+					<span class="reel-modal__title" id="reel-modal-title">YAROVISION REEL</span>
+				</div>
+				<button type="button" class="reel-modal__close" id="reel-modal-close">ЗАКРИТИ ВІДЕО</button>
+			</div>
+			<div class="reel-modal__frame" id="reel-modal-frame"></div>
+		</div>
+
+		<script>
+			(function () {
+				var root = document.documentElement;
+				var toggleBtn = document.getElementById("theme-toggle");
+				var themeMeta = document.querySelector('meta[name="theme-color"]');
+				var themeColors = { dark: "#2B3034", light: "#B9C7D2" };
+				var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+				function applyTheme(theme) {
+					var normalized = theme === "light" ? "light" : "dark";
+					root.classList.remove("dark", "light");
+					root.classList.add(normalized);
+					if (themeMeta) themeMeta.setAttribute("content", themeColors[normalized]);
+					if (toggleBtn) {
+						toggleBtn.setAttribute(
+							"aria-label",
+							normalized === "dark" ? "Перемкнути світлу тему" : "Перемкнути темну тему"
+						);
+					}
+				}
+
+				try {
+					var savedTheme = localStorage.getItem("yarovision-theme");
+					if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
+				} catch (err) {
+					// Keep default dark theme
+				}
+
+				if (toggleBtn) {
+					toggleBtn.addEventListener("click", function () {
+						var nextTheme = root.classList.contains("dark") ? "light" : "dark";
+						applyTheme(nextTheme);
+						try {
+							localStorage.setItem("yarovision-theme", nextTheme);
+						} catch (err) {
+							// Storage unavailable
+						}
+					});
+				}
+
+				// Sticky Header Scroll State
+				var header = document.getElementById("site-header");
+				function syncHeader() {
+					if (!header) return;
+					header.classList.toggle("header--scrolled", window.scrollY > 28);
+				}
+				window.addEventListener("scroll", syncHeader, { passive: true });
+				syncHeader();
+
+				// Mobile Drawer
+				var burgerBtn = document.getElementById("burger-btn");
+				var drawer = document.getElementById("mobile-drawer");
+				var drawerClose = document.getElementById("drawer-close");
+
+				function setDrawer(open) {
+					if (!drawer || !burgerBtn) return;
+					drawer.classList.toggle("is-open", open);
+					drawer.setAttribute("aria-hidden", String(!open));
+					burgerBtn.setAttribute("aria-expanded", String(open));
+				}
+
+				if (burgerBtn) {
+					burgerBtn.addEventListener("click", function () {
+						setDrawer(!drawer.classList.contains("is-open"));
+					});
+				}
+
+				if (drawerClose) {
+					drawerClose.addEventListener("click", function () {
+						setDrawer(false);
+					});
+				}
+
+				if (drawer) {
+					drawer.addEventListener("click", function (event) {
+						if (event.target === drawer) setDrawer(false);
+					});
+					drawer.querySelectorAll("a").forEach(function (link) {
+						link.addEventListener("click", function () {
+							setDrawer(false);
+						});
+					});
+				}
+
+				// Hero Animated Dot Field (5-Color Palette)
+				var heroSection = document.getElementById("hero");
+				var dotCanvas = document.getElementById("hero-dot-field");
+				if (heroSection && dotCanvas && dotCanvas.getContext) {
+					var ctx = dotCanvas.getContext("2d");
+					var width = 0;
+					var height = 0;
+					var cols = 0;
+					var rows = 0;
+					var spacing = 30;
+					var dotRafId = null;
+					var heroVisible = true;
+					var startTime = null;
+					var resizeTimer = null;
+
+					var dotColors = [
+						[98, 124, 140],
+						[152, 147, 152],
+						[185, 199, 210],
+						[233, 60, 53]
+					];
+
+					function lerpDotColor(t) {
+						var scaled = Math.max(0, Math.min(1, t)) * (dotColors.length - 1);
+						var idx = Math.floor(scaled);
+						var frac = scaled - idx;
+						var c1 = dotColors[idx];
+						var c2 = dotColors[Math.min(idx + 1, dotColors.length - 1)];
+						return (
+							Math.round(c1[0] + (c2[0] - c1[0]) * frac) + "," +
+							Math.round(c1[1] + (c2[1] - c1[1]) * frac) + "," +
+							Math.round(c1[2] + (c2[2] - c1[2]) * frac)
+						);
+					}
+
+					function resizeCanvas() {
+						var rect = heroSection.getBoundingClientRect();
+						var dpr = Math.min(window.devicePixelRatio || 1, 2);
+						width = rect.width || window.innerWidth;
+						height = rect.height || 680;
+						dotCanvas.width = Math.round(width * dpr);
+						dotCanvas.height = Math.round(height * dpr);
+						ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+						spacing = width < 640 ? 24 : 30;
+						cols = Math.ceil(width / spacing) + 2;
+						rows = Math.ceil(height / spacing) + 2;
+					}
+
+					function drawDots(elapsedMs) {
+						var t = elapsedMs * 0.00045;
+						ctx.clearRect(0, 0, width, height);
+						for (var r = 0; r < rows; r++) {
+							var baseY = r * spacing;
+							for (var c = 0; c < cols; c++) {
+								var baseX = c * spacing;
+								var phase = c * 0.22 + r * 0.16 - t;
+								var x = baseX + Math.sin(phase) * 3.8;
+								var y = baseY + Math.cos(phase) * 4.4;
+								var wave = 0.5 + 0.5 * Math.sin(c * 0.14 - r * 0.10 - t * 0.85);
+								var radius = 1.15 + (0.5 + 0.5 * Math.sin(phase)) * 1.15;
+								var alpha = 0.26 + wave * 0.36;
+								ctx.fillStyle = "rgba(" + lerpDotColor(wave) + "," + alpha.toFixed(3) + ")";
+								ctx.beginPath();
+								ctx.arc(x, y, radius, 0, Math.PI * 2);
+								ctx.fill();
+							}
+						}
+					}
+
+					function tickDots(ts) {
+						if (!heroVisible) {
+							dotRafId = null;
+							return;
+						}
+						if (startTime === null) startTime = ts;
+						drawDots(ts - startTime);
+						dotRafId = window.requestAnimationFrame(tickDots);
+					}
+
+					resizeCanvas();
+					if (reducedMotion) {
+						drawDots(0);
+					} else {
+						dotRafId = window.requestAnimationFrame(tickDots);
+						if ("IntersectionObserver" in window) {
+							var dotObserver = new IntersectionObserver(function (entries) {
+								heroVisible = entries[0].isIntersecting;
+								if (heroVisible && !dotRafId) dotRafId = window.requestAnimationFrame(tickDots);
+							}, { threshold: 0.05 });
+							dotObserver.observe(heroSection);
+						}
+					}
+
+					window.addEventListener("resize", function () {
+						window.clearTimeout(resizeTimer);
+						resizeTimer = window.setTimeout(function () {
+							resizeCanvas();
+							if (reducedMotion || !heroVisible) drawDots(0);
+						}, 140);
+					});
+				}
+
+				// Section 2: Sequential Highlighting for Video Creation Stages 01 -> 06
+				var stagesGrid = document.getElementById("stages-grid");
+				if (stagesGrid) {
+					var stageCards = Array.prototype.slice.call(stagesGrid.querySelectorAll(".stage-card"));
+					var activeStageIdx = 0;
+					var stageTimer = null;
+					var stagesVisible = true;
+					var stagePaused = false;
+
+					function setStageActive(idx) {
+						activeStageIdx = (idx + stageCards.length) % stageCards.length;
+						stageCards.forEach(function (card, i) {
+							card.classList.toggle("is-active", i === activeStageIdx);
+						});
+					}
+
+					function startStageCycle() {
+						if (stageTimer) window.clearInterval(stageTimer);
+						if (reducedMotion || !stagesVisible || stagePaused) return;
+						stageTimer = window.setInterval(function () {
+							setStageActive(activeStageIdx + 1);
+						}, 4500);
+					}
+
+					stageCards.forEach(function (card, i) {
+						card.addEventListener("click", function () {
+							setStageActive(i);
+							startStageCycle();
+						});
+						card.addEventListener("mouseenter", function () {
+							stagePaused = true;
+							setStageActive(i);
+							if (stageTimer) window.clearInterval(stageTimer);
+						});
+						card.addEventListener("mouseleave", function () {
+							stagePaused = false;
+							startStageCycle();
+						});
+						card.addEventListener("focus", function () {
+							setStageActive(i);
+						});
+					});
+
+					if ("IntersectionObserver" in window && !reducedMotion) {
+						var stagesObserver = new IntersectionObserver(function (entries) {
+							stagesVisible = entries[0].isIntersecting;
+							if (stagesVisible) startStageCycle();
+							else if (stageTimer) window.clearInterval(stageTimer);
+						}, { threshold: 0.2 });
+						stagesObserver.observe(stagesGrid);
+					}
+
+					startStageCycle();
+				}
+
+				// Full-Screen Video Modal Player (#627C8C backdrop + transparent 16:9 Vimeo iframe)
+				var modal = document.getElementById("reel-modal");
+				var modalTitle = document.getElementById("reel-modal-title");
+				var modalFrame = document.getElementById("reel-modal-frame");
+				var modalClose = document.getElementById("reel-modal-close");
+				var lastTrigger = null;
+
+				function openReelModal(vimeoId, title, triggerEl) {
+					if (!modal || !vimeoId) return;
+					lastTrigger = triggerEl || document.activeElement;
+					modalTitle.textContent = title || "YAROVISION REEL";
+					modalFrame.innerHTML = "";
+					var iframe = document.createElement("iframe");
+					iframe.src =
+						"https://player.vimeo.com/video/" +
+						vimeoId +
+						"?autoplay=1&muted=0&controls=1&title=0&byline=0&portrait=0&transparent=1&dnt=1";
+					iframe.title = (title || "YAROVISION") + " відеоплеєр";
+					iframe.allow = "autoplay; fullscreen; picture-in-picture";
+					iframe.allowFullscreen = true;
+					modalFrame.appendChild(iframe);
+					modal.classList.add("is-open");
+					modal.setAttribute("aria-hidden", "false");
+					modalClose.focus();
+				}
+
+				function closeReelModal() {
+					if (!modal || !modal.classList.contains("is-open")) return;
+					modal.classList.remove("is-open");
+					modal.setAttribute("aria-hidden", "true");
+					modalFrame.innerHTML = "";
+					if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+				}
+
+				document.querySelectorAll("[data-vimeo]").forEach(function (el) {
+					el.addEventListener("click", function () {
+						openReelModal(el.getAttribute("data-vimeo"), el.getAttribute("data-title"), el);
+					});
+					el.addEventListener("keydown", function (event) {
+						if (event.key === "Enter" || event.key === " ") {
+							event.preventDefault();
+							openReelModal(el.getAttribute("data-vimeo"), el.getAttribute("data-title"), el);
+						}
+					});
+				});
+
+				if (modalClose) modalClose.addEventListener("click", closeReelModal);
+				if (modal) {
+					modal.addEventListener("click", function (event) {
+						if (event.target === modal || event.target === modalFrame) closeReelModal();
+					});
+				}
+
+				document.addEventListener("keydown", function (event) {
+					if (event.key === "Escape") {
+						closeReelModal();
+						setDrawer(false);
+					}
+				});
+
+				// Case Category Filter Tabs
+				var filterBtns = document.querySelectorAll(".filter-btn");
+				var caseCards = document.querySelectorAll(".case-card");
+				filterBtns.forEach(function (btn) {
+					btn.addEventListener("click", function () {
+						var cat = btn.getAttribute("data-filter");
+						filterBtns.forEach(function (b) {
+							var active = b === btn;
+							b.classList.toggle("is-active", active);
+							b.setAttribute("aria-selected", String(active));
+						});
+						caseCards.forEach(function (card) {
+							var cats = (card.getAttribute("data-cat") || "").split(" ");
+							card.classList.toggle("is-hidden", cat !== "all" && cats.indexOf(cat) === -1);
+						});
+					});
+				});
+
+				// Pricing Mode Switch & Brief Pre-selection
+				var modeBtns = document.querySelectorAll(".mode-switch__btn");
+				var priceEls = document.querySelectorAll(".plan-card__price, .plan-card__note");
+				modeBtns.forEach(function (btn) {
+					btn.addEventListener("click", function () {
+						var mode = btn.getAttribute("data-mode");
+						modeBtns.forEach(function (b) {
+							var active = b === btn;
+							b.classList.toggle("is-active", active);
+							b.setAttribute("aria-selected", String(active));
+						});
+						priceEls.forEach(function (el) {
+							var val = el.getAttribute(mode === "edit" ? "data-edit" : "data-full");
+							if (val) el.textContent = val;
+						});
+					});
+				});
+
+				var briefSelect = document.getElementById("brief-package");
+				var stage5Cta = document.getElementById("stage5-cta");
+				if (stage5Cta && briefSelect) {
+					stage5Cta.addEventListener("click", function () {
+						briefSelect.value = "Тільки монтаж (Етап 05)";
+					});
+				}
+
+				document.querySelectorAll(".select-plan-btn").forEach(function (btn) {
+					btn.addEventListener("click", function () {
+						var planVal = btn.getAttribute("data-plan");
+						if (briefSelect && planVal) briefSelect.value = planVal;
+						var briefEl = document.getElementById("brief");
+						if (briefEl) briefEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+					});
+				});
+
+				// FAQ Accordion
+				var faqItems = document.querySelectorAll(".faq-item");
+				faqItems.forEach(function (item) {
+					var trigger = item.querySelector(".faq-item__trigger");
+					if (!trigger) return;
+					trigger.addEventListener("click", function () {
+						var wasOpen = item.classList.contains("is-open");
+						faqItems.forEach(function (other) {
+							other.classList.remove("is-open");
+							var otherTrigger = other.querySelector(".faq-item__trigger");
+							if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
+						});
+						if (!wasOpen) {
+							item.classList.add("is-open");
+							trigger.setAttribute("aria-expanded", "true");
+						}
+					});
+				});
+
+				// Brief Form Submission + Pre-filled Telegram Link
+				var briefForm = document.getElementById("brief-form");
+				var briefStatus = document.getElementById("brief-status");
+				if (briefForm && briefStatus) {
+					briefForm.addEventListener("submit", function (event) {
+						event.preventDefault();
+						var name = (document.getElementById("brief-name").value || "").trim();
+						var contact = (document.getElementById("brief-contact").value || "").trim();
+						var link = (document.getElementById("brief-link").value || "").trim();
+						var pkg = briefSelect ? briefSelect.value : "";
+						var notes = (document.getElementById("brief-notes").value || "").trim();
+
+						var summary =
+							"Заявка YAROVISION%0A" +
+							"Ім'я: " + encodeURIComponent(name) + "%0A" +
+							"Контакт: " + encodeURIComponent(contact) + "%0A" +
+							"Профіль: " + encodeURIComponent(link || "не вказано") + "%0A" +
+							"Пакет: " + encodeURIComponent(pkg) + "%0A" +
+							"Коментар: " + encodeURIComponent(notes || "без деталей");
+
+						briefStatus.innerHTML =
+							"Дякуємо, " +
+							name.replace(/</g, "&lt;").replace(/>/g, "&gt;") +
+							"! Заявку сформовано. Надішліть її напряму в Telegram одним кліком:<br />" +
+							'<a class="brief-form__tg-link" href="https://t.me/jshot27?text=' +
+							summary +
+							'" target="_blank" rel="noopener noreferrer">Надіслати бриф у Telegram @jshot27 -></a>';
+						briefStatus.classList.add("is-visible");
+					});
+				}
+			})();
+		</script>
+	</body>
+</html>
