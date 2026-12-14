@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Stage static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp index.html CNAME .nojekyll robots.txt sitemap.xml _site/
+          cp -R assets _site/assets
+
+      - name: Validate staged site
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f _site/index.html
+          test "$(tr -d '\r\n' < _site/CNAME)" = "yarovision.topolevsky.cloud"
+          while IFS= read -r asset; do
+            if [ ! -f "_site/$asset" ]; then
+              echo "Missing asset: $asset" >&2
+              exit 1
+            fi
+          done < <(grep -oE 'assets/[A-Za-z0-9_./-]+' _site/index.html | sort -u)
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
