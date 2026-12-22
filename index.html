@@ -5234,6 +5234,153 @@
 				color: #F99503;
 			}
 
+			/* Section: Ecosystem & Services */
+			.ecosystem {
+				padding: clamp(4rem, 7vw, 6.25rem) 0;
+				background: var(--bg-surface);
+				border-top: 1px solid var(--border-subtle);
+				border-bottom: 1px solid var(--border-subtle);
+			}
+
+			.ecosystem__flow {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.5rem;
+				margin: 1.75rem 0 1.5rem;
+				padding: 1rem 1.25rem;
+				background: var(--bg-canvas);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-md);
+			}
+
+			.ecosystem__step {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.4rem;
+				padding: 0.35rem 0.7rem;
+				background: var(--bg-surface);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-sm);
+				font-size: 0.82rem;
+				font-weight: 600;
+				color: var(--text-primary);
+			}
+
+			.ecosystem__arrow {
+				color: var(--text-muted);
+				font-size: 0.9rem;
+				user-select: none;
+			}
+
+			.ecosystem__filters {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				margin-bottom: 1.75rem;
+			}
+
+			.ecosystem-filter {
+				appearance: none;
+				cursor: pointer;
+				padding: 0.5rem 0.95rem;
+				border-radius: 999px;
+				border: 1px solid var(--border-subtle);
+				background: var(--bg-canvas);
+				color: var(--text-secondary);
+				font-family: var(--font-body);
+				font-size: 0.85rem;
+				font-weight: 600;
+				transition: all var(--transition-fast);
+			}
+
+			.ecosystem-filter:hover {
+				border-color: var(--border-strong);
+				color: var(--text-primary);
+			}
+
+			.ecosystem-filter.is-active {
+				background: var(--accent);
+				border-color: var(--accent);
+				color: var(--on-accent);
+			}
+
+			.ecosystem__grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+				gap: 1.15rem;
+			}
+
+			.service-card {
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				gap: 1rem;
+				padding: 1.35rem;
+				background: var(--bg-canvas);
+				border: 1px solid var(--border-subtle);
+				border-radius: var(--radius-md);
+				transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+			}
+
+			.service-card:hover {
+				transform: translateY(-2px);
+				border-color: var(--border-strong);
+				box-shadow: var(--shadow-card);
+			}
+
+			.service-card[hidden] {
+				display: none;
+			}
+
+			.service-card__top {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.75rem;
+				margin-bottom: 0.65rem;
+			}
+
+			.service-card__layer {
+				font-size: 0.72rem;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--text-muted);
+			}
+
+			.service-card__status {
+				font-size: 0.72rem;
+				font-weight: 600;
+				padding: 0.2rem 0.55rem;
+				border-radius: 999px;
+				background: var(--bg-surface);
+				color: var(--text-secondary);
+				border: 1px solid var(--border-subtle);
+			}
+
+			.service-card__title {
+				font-family: var(--font-display);
+				font-size: 1.25rem;
+				font-weight: 600;
+				letter-spacing: 0.02em;
+				color: var(--text-primary);
+				margin: 0 0 0.45rem;
+			}
+
+			.service-card__desc {
+				font-size: 0.92rem;
+				line-height: 1.55;
+				color: var(--text-secondary);
+				margin: 0;
+			}
+
+			.service-card__tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4rem;
+			}
+
 			@media (prefers-reduced-motion: reduce) {
 				html {
 					scroll-behavior: auto;
@@ -5267,6 +5414,7 @@
 				<nav class="header-nav" aria-label="Основна навігація">
 					<a href="#stages" class="header-nav__link">Етапи</a>
 					<a href="#formats" class="header-nav__link">Формати</a>
+					<a href="#ecosystem" class="header-nav__link">Екосистема</a>
 					<a href="#cases" class="header-nav__link">Кейси</a>
 					<a href="#pricing" class="header-nav__link" hidden>Тарифи</a>
 					<a href="#faq" class="header-nav__link" hidden>FAQ</a>
@@ -5347,6 +5495,7 @@
 					<nav class="mobile-drawer__links" aria-label="Мобільна навігація">
 						<a href="#stages" class="mobile-drawer__link">Етапи створення</a>
 						<a href="#formats" class="mobile-drawer__link">Формати Reels</a>
+						<a href="#ecosystem" class="mobile-drawer__link">Екосистема сервісів</a>
 						<a href="#cases" class="mobile-drawer__link">Кейси 9:16</a>
 						<a href="#pricing" class="mobile-drawer__link" hidden>Пакети й тарифи</a>
 						<a href="#faq" class="mobile-drawer__link" hidden>Часті питання</a>
@@ -5366,7 +5515,7 @@
 					<div>
 						<div class="hero__badge">
 							<span class="hero__badge-dot" aria-hidden="true"></span>
-							<span>REELS · TIKTOK · SHORTS PRODUCTION</span>
+							<span>REELS · TIKTOK · SHORTS · AI PRODUCTION FACTORY</span>
 						</div>
 						<h1 class="hero__title">YAROVISION</h1>
 						<p class="hero__kicker">Студія вертикального відеопродакшну 9:16</p>
@@ -5740,6 +5889,214 @@
 							<div class="format-card__tags">
 								<span class="format-tag">TikTok / Shorts</span>
 								<span class="format-tag">Швидкі охоплення</span>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 3.5: Ecosystem & Services -->
+			<section class="ecosystem" id="ecosystem">
+				<div class="container">
+					<div class="section-head">
+						<span class="section-eyebrow">Платформа YAROVISION · Складові системи</span>
+						<h2 class="section-title">Екосистема та сервіси фабрики</h2>
+						<p class="section-subtitle">
+							За кожним роликом стоїть модульна мультиагентна фабрика: оркестратор Paperclip, головні агенти на DeepSeek і спеціалізовані локальні медіасервіси в режимі Scale-to-Zero.
+						</p>
+					</div>
+
+					<div class="ecosystem__flow" aria-label="Наскрізний пайплайн виробництва">
+						<span class="ecosystem__step">Telegram / Бриф</span>
+						<span class="ecosystem__arrow" aria-hidden="true">-&gt;</span>
+						<span class="ecosystem__step">Paperclip (DeepSeek CEO)</span>
+						<span class="ecosystem__arrow" aria-hidden="true">-&gt;</span>
+						<span class="ecosystem__step">Vaudio</span>
+						<span class="ecosystem__arrow" aria-hidden="true">-&gt;</span>
+						<span class="ecosystem__step">VoiceStudio</span>
+						<span class="ecosystem__arrow" aria-hidden="true">-&gt;</span>
+						<span class="ecosystem__step">ArcReel / OpenReel</span>
+						<span class="ecosystem__arrow" aria-hidden="true">-&gt;</span>
+						<span class="ecosystem__step">QA Gate &amp; Approval</span>
+						<span class="ecosystem__arrow" aria-hidden="true">-&gt;</span>
+						<span class="ecosystem__step">Reels 9:16</span>
+					</div>
+
+					<div class="ecosystem__filters" role="group" aria-label="Фільтр сервісів за рівнем">
+						<button type="button" class="ecosystem-filter is-active" data-layer="all">Усі (10)</button>
+						<button type="button" class="ecosystem-filter" data-layer="orchestration">Оркестрація (3)</button>
+						<button type="button" class="ecosystem-filter" data-layer="media">Медіасервіси (6)</button>
+						<button type="button" class="ecosystem-filter" data-layer="infra">Інфраструктура (1)</button>
+					</div>
+
+					<div class="ecosystem__grid" id="ecosystem-grid">
+						<article class="service-card" data-layer="orchestration">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Оркестрація</span>
+									<span class="service-card__status">Always-On Core</span>
+								</div>
+								<h3 class="service-card__title">Paperclip</h3>
+								<p class="service-card__desc">
+									Головний оркестратор фабрики: оргструктура агентів (Org Chart), черга задач Issues з атомарним checkout, розклади Routines, бюджети та Approvals.
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">Org Chart</span>
+								<span class="format-tag">Issues &amp; Approvals</span>
+							</div>
+						</article>
+
+						<article class="service-card" data-layer="orchestration">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Оркестрація</span>
+									<span class="service-card__status">LLM-рушій</span>
+								</div>
+								<h3 class="service-card__title">DeepSeek Агенти</h3>
+								<p class="service-card__desc">
+									AI-Продюсер (CEO) та профільні сервісні агенти на базі DeepSeek (через адаптери opencode_local / claude_local / hermes_local) з інструкціями SKILL.md.
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">DeepSeek Pro / Flash</span>
+								<span class="format-tag">SKILL.md</span>
+							</div>
+						</article>
+
+						<article class="service-card" data-layer="orchestration">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Оркестрація</span>
+									<span class="service-card__status">Always-On Bridge</span>
+								</div>
+								<h3 class="service-card__title">Telegram Bridge</h3>
+								<p class="service-card__desc">
+									Мобільне керування без відкритих портів (long-polling): прийом тексту, посилань і голосу .ogg, доставка прев'ю до 48 МБ та inline-підтвердження Approval.
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">Long-polling</span>
+								<span class="format-tag">Inline Approvals</span>
+							</div>
+						</article>
+
+						<article class="service-card" data-layer="media">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Медіасервіс · Вхід</span>
+									<span class="service-card__status">MCP :27100</span>
+								</div>
+								<h3 class="service-card__title">YAROVISION Vaudio</h3>
+								<p class="service-card__desc">
+									Завантаження референсів відео та аудіо з 1000+ сайтів (YouTube, TikTok, Reels) із cookies, первинна локальна транскрипція та AI-тези (51 MCP-інструмент).
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">VidBee</span>
+								<span class="format-tag">1000+ сайтів</span>
+							</div>
+						</article>
+
+						<article class="service-card" data-layer="media">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Медіасервіс · Голос</span>
+									<span class="service-card__status">MCP :3900</span>
+								</div>
+								<h3 class="service-card__title">YAROVISION voice</h3>
+								<p class="service-card__desc">
+									Озвучка й zero-shot клонування голосу в 646 мовах, відеодубляж (Demucs + WhisperX + діаризація), генерація .srt субтитрів і drop-in TTS API.
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">646 мов</span>
+								<span class="format-tag">Дубляж і .srt</span>
+							</div>
+						</article>
+
+						<article class="service-card" data-layer="media">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Медіасервіс · AI-відео</span>
+									<span class="service-card__status">MCP :1241</span>
+								</div>
+								<h3 class="service-card__title">ArcReel</h3>
+								<p class="service-card__desc">
+									AI-відеостудія для створення сцен зі сценаріїв і референсів: розкадровка, узгодженість персонажів, оцінка вартості та черга GenerationWorker.
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">AI-сцени</span>
+								<span class="format-tag">Streamable-HTTP MCP</span>
+							</div>
+						</article>
+
+						<article class="service-card" data-layer="media">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Медіасервіс · Монтаж</span>
+									<span class="service-card__status">HTTP MCP / CLI</span>
+								</div>
+								<h3 class="service-card__title">OpenReel Video</h3>
+								<p class="service-card__desc">
+									Нелінійний NLE-редактор для фінальної збірки багатодоріжкових таймлайнів, титрів, переходів, кольорокорекції та експорту в outbox.
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">NLE-таймлайн</span>
+								<span class="format-tag">Metal / GPU</span>
+							</div>
+						</article>
+
+						<article class="service-card" data-layer="media">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Медіасервіс · Фінал</span>
+									<span class="service-card__status">MVP Gate</span>
+								</div>
+								<h3 class="service-card__title">FFmpeg + QA Gate</h3>
+								<p class="service-card__desc">
+									Детерміноване перекодування, нарізка, стиснення прев'ю та мультимодальний QA-агент для перевірки ключових кадрів і звуку перед релізом.
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">NVENC / VideoToolbox</span>
+								<span class="format-tag">VLM QA</span>
+							</div>
+						</article>
+
+						<article class="service-card" data-layer="media">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Медіасервіс · Апскейл</span>
+									<span class="service-card__status">Post-MVP :3910</span>
+								</div>
+								<h3 class="service-card__title">Upscayl</h3>
+								<p class="service-card__desc">
+									Headless AI-апскейлер 4x (Real-ESRGAN / NCNN Vulkan та MoltenVK) для покращення обкладинок, референсів і ключових кадрів із збереженням EXIF.
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">4x Real-ESRGAN</span>
+								<span class="format-tag">Headless CLI</span>
+							</div>
+						</article>
+
+						<article class="service-card" data-layer="infra">
+							<div>
+								<div class="service-card__top">
+									<span class="service-card__layer">Інфраструктура</span>
+									<span class="service-card__status">0 МБ у простої</span>
+								</div>
+								<h3 class="service-card__title">Scale-to-Zero + Beszel</h3>
+								<p class="service-card__desc">
+									mcp-docker-ops (Wake Router, Idle Reaper, gpu:mutex) та Host Lifecycle Helper :3999 вмикають сервіси лише під задачу; Beszel і Tailscale забезпечують моніторинг та доступ.
+								</p>
+							</div>
+							<div class="service-card__tags">
+								<span class="format-tag">gpu:mutex</span>
+								<span class="format-tag">Beszel &amp; Tailscale</span>
 							</div>
 						</article>
 					</div>
@@ -6580,6 +6937,8 @@
 								<option value="Старт (6 Reels)">Старт (6 Reels)</option>
 								<option value="Ріст (12 Reels)" selected>Ріст (12 Reels)</option>
 								<option value="Масштаб (24 Reels)">Масштаб (24 Reels)</option>
+								<option value="Відеодубляж та озвучка (VoiceStudio)">Відеодубляж та озвучка (VoiceStudio)</option>
+								<option value="AI-генерація сцен (ArcReel)">AI-генерація сцен (ArcReel)</option>
 								<option value="Тільки монтаж (Етап 05)">Тільки монтаж (з Етапу 05)</option>
 								<option value="3D / Motion Reels">Індивідуальний 3D / Motion Reels</option>
 							</select>
@@ -6615,6 +6974,7 @@
 				<nav class="footer__nav" aria-label="Навігація у футері">
 					<a href="#stages">Етапи</a>
 					<a href="#formats">Формати</a>
+					<a href="#ecosystem">Екосистема</a>
 					<a href="#cases">Кейси</a>
 					<a href="#pricing" hidden>Тарифи</a>
 					<a href="#faq" hidden>FAQ</a>
@@ -7074,6 +7434,22 @@
 							item.classList.add("is-open");
 							trigger.setAttribute("aria-expanded", "true");
 						}
+					});
+				});
+
+				// Ecosystem Layer Filter
+				var ecoFilters = document.querySelectorAll(".ecosystem-filter");
+				var ecoCards = document.querySelectorAll("#ecosystem-grid .service-card");
+				ecoFilters.forEach(function (btn) {
+					btn.addEventListener("click", function () {
+						var layer = btn.getAttribute("data-layer") || "all";
+						ecoFilters.forEach(function (other) {
+							other.classList.toggle("is-active", other === btn);
+						});
+						ecoCards.forEach(function (card) {
+							var cardLayer = card.getAttribute("data-layer");
+							card.hidden = layer !== "all" && cardLayer !== layer;
+						});
 					});
 				});
 

@@ -32,8 +32,9 @@
 4. **Advantages of 3D Motion Design** (`src/html/advant.html`, `src/html/advantblocks/advant_block_1..3.html`)
 5. **Portfolio Header & Showcase** (`src/html/portfolio.html`, `src/html/video.html`, якір `#video_portfolio`)
 6. **Project Pipeline** (`src/html/project.html`, `src/html/artdirection.html`, якір `#pipeline`)
-7. **About & Contacts** (`src/html/aboutme.html`, якір `#aboutme_contact`)
-8. **Footer** (`src/html/footer.html`)
+7. **Ecosystem & Platform Services** (секція `#ecosystem` в `index.html`: `Paperclip`, `DeepSeek`, `Telegram Bridge`, `Vaudio`, `VoiceStudio`, `ArcReel`, `OpenReel`, `FFmpeg + QA Gate`, `Upscayl`, `Scale-to-Zero + Beszel`)
+8. **About & Contacts** (`src/html/aboutme.html`, якір `#aboutme_contact`)
+9. **Footer** (`src/html/footer.html`)
 
 ### Пункти навігації (Desktop + Mobile)
 
